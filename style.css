@@ -1,0 +1,138 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { 
+  background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)), url('fundo.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #e0e0e0; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  min-height: 100vh; 
+  padding: 20px; 
+}
+
+header { 
+  width: 100%; 
+  max-width: 500px; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  padding: 10px; 
+  border-bottom: 1px solid rgba(243, 156, 18, 0.3); 
+}
+
+.logo-container { display: flex; align-items: center; gap: 12px; }
+.logo-container img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1px solid #f39c12; }
+.logo-container h1 { font-size: 1.2rem; color: #f39c12; font-weight: 700; letter-spacing: 0.5px; }
+.logo-container span { display: block; font-size: 0.6rem; color: #aaa; letter-spacing: 1.5px; }
+
+.btn-admin { 
+  background: transparent; 
+  border: 1px solid #f39c12; 
+  color: #f39c12; 
+  padding: 6px 14px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  text-decoration: none; 
+  font-size: 0.85rem; 
+  transition: all 0.3s;
+}
+.btn-admin:hover { background: #f39c12; color: #121212; }
+
+.card { 
+  background: rgba(22, 22, 22, 0.94); 
+  border: 1px solid rgba(243, 156, 18, 0.4); 
+  border-radius: 12px; 
+  width: 100%; 
+  max-width: 420px; 
+  padding: 30px; 
+  box-shadow: 0 8px 25px rgba(0,0,0,0.8); 
+  margin-top: 20px; 
+  backdrop-filter: blur(5px);
+}
+
+.card h2 { color: #f39c12; text-align: center; margin-bottom: 8px; font-size: 1.5rem; }
+.card p { text-align: center; color: #b0b0b0; font-size: 0.85rem; margin-bottom: 25px; line-height: 1.4; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.8rem; color: #ccc; margin-bottom: 6px; font-weight: 500; }
+.form-group input, .form-group select { 
+  width: 100%; 
+  padding: 12px; 
+  background: rgba(30, 30, 30, 0.9); 
+  border: 1px solid #444; 
+  color: #fff; 
+  border-radius: 6px; 
+  font-size: 0.95rem; 
+}
+.form-group input:focus, .form-group select:focus { border-color: #f39c12; outline: none; background: #222; }
+
+.btn-primary { 
+  flex: 1;
+  padding: 12px; 
+  background: #27ae60; 
+  color: white; 
+  border: none; 
+  border-radius: 6px; 
+  font-weight: bold; 
+  cursor: pointer; 
+  font-size: 0.95rem; 
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: #219653; }
+
+.btn-secondary { 
+  flex: 1;
+  padding: 12px; 
+  background: #f39c12; 
+  color: #121212; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: #e08e0b; }
+
+.btn-outline { 
+  width: 100%;
+  padding: 11px; 
+  background: transparent; 
+  color: #f39c12; 
+  border: 1px solid #f39c12; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  margin-top: 10px; 
+  font-weight: bold; 
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: rgba(243, 156, 18, 0.15); }
+
+.link-voltar { display: block; text-align: center; margin-top: 15px; color: #aaa; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+.link-voltar:hover { color: #f39c12; }
+
+.hidden { display: none !important; }
+
+/* EFEITO HOVER NAS REDES SOCIAIS */
+.btn-social:hover {
+  background: #f39c12 !important;
+  color: #121212 !important;
+  border-color: #f39c12 !important;
+  transform: translateX(3px);
+}
+
+.btn-topo:hover {
+  background: #f39c12 !important;
+  color: #121212 !important;
+}
+
+/* RESPONSIVIDADE PARA TELEMÓVEIS */
+@media (max-width: 900px) {
+  .layout-principal {
+    grid-template-columns: 1fr !important;
+  }
+  .card-redes, .card-info-lateral {
+    display: none; /* Oculta as colunas laterais em ecrãs pequenos para focar no formulário */
+  }
+}
