@@ -60,10 +60,19 @@
 
         <button class="btn-primary" style="background:#1e8449; margin-bottom:10px;" onclick="cadastrarBarbeiroAdmin()">+ Cadastrar Novo Barbeiro</button>
 
-        <!-- CARD CONTADOR DE CLIENTES CADASTRADOS -->
-        <div class="card" style="max-width:100%; margin: 10px 0; text-align:center; padding:12px; background:#111; border:1px solid #333;">
+        <!-- CARD CONTADOR DE CLIENTES CADASTRADOS + GERIR / EXCLUIR CLIENTE -->
+        <div id="card-clientes-cadastrados" class="card" onclick="alternarListaClientes()" style="max-width:100%; margin: 10px 0; text-align:center; padding:12px; background:#111; border:1px solid #333; cursor:pointer;">
           <span style="font-size:0.75rem; color:#aaa; text-transform:uppercase;">CLIENTES CADASTRADOS</span>
           <h2 id="stat-clientes" style="font-size:1.8rem; margin-top:4px; color:#f39c12;">0</h2>
+          <small style="display:block; color:#bbb; font-size:0.75rem; margin-bottom:8px;">Clique para ver e excluir cliente</small>
+
+          <div id="painel-gerir-clientes" class="hidden" onclick="event.stopPropagation()" style="margin-top:10px; text-align:left; border-top:1px solid #2a2a2a; padding-top:10px;">
+            <label for="select-cliente-excluir" style="display:block; font-size:0.8rem; color:#ccc; margin-bottom:6px;">Selecione um cliente:</label>
+            <select id="select-cliente-excluir" style="width:100%; padding:8px; background:#181818; color:#fff; border:1px solid #333; border-radius:4px; margin-bottom:10px;">
+              <option value="">Carregando clientes...</option>
+            </select>
+            <button type="button" class="btn-primary" style="background:#c0392b; margin:0;" onclick="excluirClienteSelecionado()">Excluir Cliente</button>
+          </div>
         </div>
 
         <button class="btn-primary" style="background:#c0392b;" onclick="excluirBarbeiroSelecionado()">Excluir Barbeiro Selecionado</button>
@@ -239,12 +248,65 @@
       else carregarAgendamentosAdmin();
     }
 
+    function alternarListaClientes() {
+      const painel = document.getElementById("painel-gerir-clientes");
+      if (!painel) return;
+      painel.classList.toggle("hidden");
+      if (!painel.classList.contains("hidden")) {
+        carregarClientesAdmin();
+      }
+    }
+
     async function carregarClientesAdmin() {
-      const { data, error } = await _supabase.from("clientes").select("*");
+      const { data, error } = await _supabase.from("clientes").select("*").order("id", { ascending: true });
       const totalClientes = error || !data ? 0 : data.length;
       const elStat = document.getElementById("stat-clientes");
       if (elStat) {
         elStat.innerText = totalClientes;
+      }
+
+      const selectCliente = document.getElementById("select-cliente-excluir");
+      if (!selectCliente) return;
+
+      if (error) {
+        selectCliente.innerHTML = '<option value="">Erro ao carregar clientes</option>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        selectCliente.innerHTML = '<option value="">Nenhum cliente cadastrado</option>';
+        return;
+      }
+
+      selectCliente.innerHTML = '<option value="">Selecione um cliente</option>';
+      data.forEach((c) => {
+        const option = document.createElement("option");
+        option.value = c.id;
+        const nome = c.nome || c.nome_completo || `Cliente #${c.id}`;
+        const telefone = c.telefone ? ` (${c.telefone})` : "";
+        option.textContent = `${nome}${telefone}`;
+        selectCliente.appendChild(option);
+      });
+    }
+
+    async function excluirClienteSelecionado() {
+      const selectCliente = document.getElementById("select-cliente-excluir");
+      const clienteId = selectCliente ? selectCliente.value : "";
+      if (!clienteId) {
+        return alert("Selecione um cliente para excluir.");
+      }
+
+      const nomeSelecionado = selectCliente.options[selectCliente.selectedIndex]?.text || "este cliente";
+      if (!confirm(`Tem certeza que deseja excluir ${nomeSelecionado}?`)) {
+        return;
+      }
+
+      const { error } = await _supabase.from("clientes").delete().eq("id", clienteId);
+      if (error) {
+        alert("Erro ao excluir cliente: " + error.message);
+      } else {
+        alert("Cliente excluído com sucesso!");
+        await carregarClientesAdmin();
       }
     }
   </script>
