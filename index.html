@@ -73,6 +73,12 @@
       z-index: 1001;
       flex-direction: column;
     }
+    .grade-galeria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
 
     @media (max-width: 950px) {
       .grid-principal {
@@ -86,6 +92,11 @@
       .bloco-central { order: 1; }
       .bloco-lateral { order: 2; }
       .bloco-horario { order: 3; }
+    }
+    @media (max-width: 600px) {
+      .grade-galeria {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -247,32 +258,31 @@
   <div></div>
 
   <!-- MODAL / JANELA DA GALERIA DE FOTOS -->
-  <div id="modal-galeria" class="modal-overlay">
-    <div style="background: #181818; border: 1px solid #f39c12; padding: 28px; border-radius: 10px; max-width: 800px; width: 95%; text-align: center; box-sizing: border-box;">
+  <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
+    <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 28px; border-radius: 10px; max-width: 800px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: center; box-sizing: border-box;">
       <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos em Destaque</h3>
       <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 18px;">Clique na foto para ver ampliada</p>
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px;">
+
+      <div class="grade-galeria">
         <div role="button" tabindex="0" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('corte-degrade.png', 'Corte Degradê');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
           <img src="corte-degrade.png" alt="Corte Degradê" style="width: 100%; height: 100%; object-fit: cover; display: block;">
           <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Corte Degradê</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px;">
         <div role="button" tabindex="0" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
           <img src="Barba-Alinhada.png" alt="Barba Alinhada" style="width: 100%; height: 100%; object-fit: cover; display: block;">
           <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Barba Alinhada</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px;">
-        <div role="button" tabindex="0" onclick="ampliarImagem('Cabelos-Classico_n.jfif', 'Cabelos Classico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico_n.jfif', 'Cabelos Classico');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="Cabelos-Classico_n.jfif" alt="Cabelos Classico" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Cabelos Classico</span>
-        </div>
-        <div style="background: #222; height: 190px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #777; border: 1px dashed #444; font-size: 0.9rem;">Acabamento Perfeito</div>
 
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px;">
-        <div role="button" tabindex="0" onclick="ampliarImagem('Acabamento-Perfeito-navalha.jfif', 'Acabamento Perfeito navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.jfif', 'Acabamento Perfeito navalha');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="Acabamento-Perfeito-navalha.jfif" alt="Acabamento Perfeito navalha" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Acabamento Perfeito navalha</span>
+        <div role="button" tabindex="0" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
+          <img src="Cabelos-Classico.png" alt="Cabelos Clássico" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Cabelos Clássico</span>
+        </div>
+
+        <div role="button" tabindex="0" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
+          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Acabamento Perfeito Navalha</span>
+        </div>
       </div>
 
       <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;">
@@ -360,6 +370,7 @@
       if (event.key === "Escape") {
         fecharImagemAmpliada();
         fecharVideos();
+        fecharGaleria();
       }
     });
   </script>
