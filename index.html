@@ -73,11 +73,54 @@
       z-index: 1001;
       flex-direction: column;
     }
-    .grade-galeria {
+
+    /* Grade 2x2 com todos os cards do mesmo tamanho */
+    .grade-galeria-2x2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 22px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    .card-foto-galeria {
+      background: #222;
+      width: 100%;
+      height: 190px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #444;
+      position: relative;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .card-foto-galeria img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .legenda-foto-galeria {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .rodape-botoes-galeria {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 8px;
     }
 
     @media (max-width: 950px) {
@@ -94,7 +137,7 @@
       .bloco-horario { order: 3; }
     }
     @media (max-width: 600px) {
-      .grade-galeria {
+      .grade-galeria-2x2 {
         grid-template-columns: 1fr;
       }
     }
@@ -263,31 +306,31 @@
       <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos em Destaque</h3>
       <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 18px;">Clique na foto para ver ampliada</p>
 
-      <div class="grade-galeria">
-        <div role="button" tabindex="0" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('corte-degrade.png', 'Corte Degradê');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="corte-degrade.png" alt="Corte Degradê" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Corte Degradê</span>
+      <div class="grade-galeria-2x2">
+        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('corte-degrade.png', 'Corte Degradê');}">
+          <img src="corte-degrade.png" alt="Corte Degradê">
+          <span class="legenda-foto-galeria">Corte Degradê</span>
         </div>
 
-        <div role="button" tabindex="0" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="Barba-Alinhada.png" alt="Barba Alinhada" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Barba Alinhada</span>
+        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada');}">
+          <img src="Barba-Alinhada.png" alt="Barba Alinhada">
+          <span class="legenda-foto-galeria">Barba Alinhada</span>
         </div>
 
-        <div role="button" tabindex="0" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="Cabelos-Classico.png" alt="Cabelos Clássico" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Cabelos Clássico</span>
+        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico');}">
+          <img src="Cabelos-Classico.png" alt="Cabelos Clássico">
+          <span class="legenda-foto-galeria">Cabelos Clássico</span>
         </div>
 
-        <div role="button" tabindex="0" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha');}" style="background: #222; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in;">
-          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.85rem; padding: 6px;">Acabamento Perfeito Navalha</span>
+        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha');}">
+          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha">
+          <span class="legenda-foto-galeria">Acabamento Perfeito Navalha</span>
         </div>
       </div>
 
-      <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;">
-        <button type="button" onclick="fecharGaleria()" class="btn-primary" style="background: #c0392b; width: auto; padding: 10px 24px; margin: 0;">Fechar</button>
-        <button type="button" onclick="abrirVideos()" class="btn-primary" style="background: #f39c12; color: #121212; width: auto; padding: 10px 24px; margin: 0;">🎬 Vídeos</button>
+      <div class="rodape-botoes-galeria">
+        <button type="button" onclick="fecharGaleria()" class="btn-primary" style="background: #c0392b; width: auto; min-width: 140px; padding: 10px 24px; margin: 0;">Fechar</button>
+        <button type="button" onclick="abrirVideos()" class="btn-primary" style="background: #f39c12; color: #121212; width: auto; min-width: 140px; padding: 10px 24px; margin: 0;">🎬 Vídeos</button>
       </div>
     </div>
   </div>
