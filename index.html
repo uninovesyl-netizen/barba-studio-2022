@@ -76,57 +76,51 @@
 
     /* Grade 2x2 com todos os cards do mesmo tamanho */
     .grade-galeria-2x2 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 16px !important;
-      width: 100% !important;
-      margin-bottom: 24px !important;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 24px;
     }
     .card-foto-galeria {
-      background: #222 !important;
-      width: 100% !important;
-      height: 190px !important;
-      border-radius: 6px !important;
-      overflow: hidden !important;
-      border: 1px solid #444 !important;
-      position: relative !important;
-      cursor: zoom-in !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      box-sizing: border-box !important;
-      padding: 0 !important;
-      margin: 0 !important;
+      background: #222;
+      width: 100%;
+      height: 190px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #444;
+      position: relative;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
     }
     .card-foto-galeria img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      display: block !important;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .legenda-foto-galeria {
-      position: absolute !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      background: rgba(0, 0, 0, 0.78) !important;
-      color: #fff !important;
-      font-size: 0.85rem !important;
-      padding: 6px 8px !important;
-      text-align: center !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 6px 8px;
+      text-align: center;
     }
     .rodape-botoes-galeria {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: center !important;
-      align-items: center !important;
-      gap: 16px !important;
-      flex-wrap: wrap !important;
-      width: 100% !important;
-      margin-top: 8px !important;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 8px;
     }
 
     @media (max-width: 950px) {
@@ -144,7 +138,7 @@
     }
     @media (max-width: 600px) {
       .grade-galeria-2x2 {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -306,37 +300,37 @@
 
   <div></div>
 
-  <!-- MODAL / JANELA DA GALERIA DE FOTOS -->
+ <!-- MODAL / JANELA DA GALERIA DE FOTOS -->
   <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
     <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 28px; border-radius: 10px; max-width: 800px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: center; box-sizing: border-box;">
       <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos em Destaque</h3>
       <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 18px;">Clique na foto para ver ampliada</p>
 
-      <div class="grade-galeria-2x2">
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('corte-degrade.png', 'Corte Degradê');}">
-          <img src="corte-degrade.png" alt="Corte Degradê">
-          <span class="legenda-foto-galeria">Corte Degradê</span>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; margin-bottom: 24px;">
+        <div role="button" tabindex="0" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('corte-degrade.png', 'Corte Degradê');}" style="background: #222; width: 100%; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in; box-sizing: border-box;">
+          <img src="corte-degrade.png" alt="Corte Degradê" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.85rem; padding: 6px;">Corte Degradê</span>
         </div>
 
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada');}">
-          <img src="Barba-Alinhada.png" alt="Barba Alinhada">
-          <span class="legenda-foto-galeria">Barba Alinhada</span>
+        <div role="button" tabindex="0" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada');}" style="background: #222; width: 100%; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in; box-sizing: border-box;">
+          <img src="Barba-Alinhada.png" alt="Barba Alinhada" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.85rem; padding: 6px;">Barba Alinhada</span>
         </div>
 
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico');}">
-          <img src="Cabelos-Classico.png" alt="Cabelos Clássico">
-          <span class="legenda-foto-galeria">Cabelos Clássico</span>
+        <div role="button" tabindex="0" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico');}" style="background: #222; width: 100%; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in; box-sizing: border-box;">
+          <img src="Cabelos-Classico.png" alt="Cabelos Clássico" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.85rem; padding: 6px;">Cabelos Clássico</span>
         </div>
 
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha');}">
-          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha">
-          <span class="legenda-foto-galeria">Acabamento Perfeito Navalha</span>
+        <div role="button" tabindex="0" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha');}" style="background: #222; width: 100%; height: 190px; border-radius: 6px; overflow: hidden; border: 1px solid #444; position: relative; cursor: zoom-in; box-sizing: border-box;">
+          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.85rem; padding: 6px;">Acabamento Perfeito Navalha</span>
         </div>
       </div>
 
-      <div class="rodape-botoes-galeria">
-        <button type="button" onclick="fecharGaleria()" class="btn-primary" style="background: #c0392b; width: auto; min-width: 140px; padding: 10px 24px; margin: 0;">Fechar</button>
-        <button type="button" onclick="abrirVideos()" class="btn-primary" style="background: #f39c12; color: #121212; width: auto; min-width: 140px; padding: 10px 24px; margin: 0;">🎬 Vídeos</button>
+      <div style="display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%;">
+        <button type="button" onclick="fecharGaleria()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; min-width: 140px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar</button>
+        <button type="button" onclick="abrirVideos()" style="background: #f39c12; color: #121212; border: none; border-radius: 6px; width: auto; min-width: 140px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">🎬 Vídeos</button>
       </div>
     </div>
   </div>
