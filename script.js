@@ -188,7 +188,7 @@ function sairCliente() {
   localStorage.removeItem("cliente_barba_studio");
   clienteLogado = null;
   const campoData = document.getElementById("data-agendamento");
-  const campoHora = document.getElementById("horario") || document.getElementById("hora-agendamento");
+  const campoHora = document.getElementById("hora-agendamento") || document.getElementById("horario");
   if (campoData) campoData.value = "";
   if (campoHora) campoHora.value = "";
   mostrarTela("card-boas-vindas");
@@ -204,7 +204,7 @@ async function realizarAgendamento(event) {
 
   const barbeiroEl = document.getElementById("barbeiro-select");
   const dataEl = document.getElementById("data-agendamento");
-  const horaEl = document.getElementById("horario") || document.getElementById("hora-agendamento");
+  const horaEl = document.getElementById("hora-agendamento") || document.getElementById("horario");
 
   const profissionalId = barbeiroEl ? barbeiroEl.value : "";
   const dataAgendamento = dataEl ? dataEl.value : "";
