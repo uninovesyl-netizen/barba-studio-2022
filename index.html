@@ -303,14 +303,14 @@
 
   </div>
 
-  <!-- MODAL GALERIA (ROLAGEM CONTÍNUA ATÉ A ÚLTIMA IMAGEM) -->
+  <!-- MODAL GALERIA (APENAS IMAGENS DO ADMIN, ROLAGEM ATÉ A ÚLTIMA) -->
   <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
     <div class="caixa-galeria-rolagem" onclick="event.stopPropagation()">
       <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos</h3>
       <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 16px;">Role para baixo para ver todas as fotos • Clique para ampliar</p>
 
       <div id="grade-galeria-completa" class="grade-galeria-infinita">
-        <!-- Preenchido via JS -->
+        <p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>
       </div>
 
       <div style="display: flex; justify-content: center; flex-shrink: 0;">
@@ -330,19 +330,16 @@
 
   <script src="script.js"></script>
   <script>
-    const FOTOS_FIXAS = [
-      { imagem_url: "corte-degrade.png", titulo: "Corte Degradê" },
-      { imagem_url: "Barba-Alinhada.png", titulo: "Barba Alinhada" },
-      { imagem_url: "Cabelos-Classico.png", titulo: "Cabelos Clássico" },
-      { imagem_url: "Acabamento-Perfeito-navalha.png", titulo: "Acabamento Perfeito Navalha" }
-    ];
-
-    function renderizarGaleriaCompleta(fotosAdmin) {
+    function renderizarGaleriaAdmin(fotosAdmin) {
       const container = document.getElementById("grade-galeria-completa");
       if (!container) return;
 
-      const todas = [...FOTOS_FIXAS, ...(fotosAdmin || [])];
-      container.innerHTML = todas.map((item) => {
+      if (!fotosAdmin || fotosAdmin.length === 0) {
+        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Nenhuma imagem adicionada pelo admin ainda.</p>';
+        return;
+      }
+
+      container.innerHTML = fotosAdmin.map((item) => {
         const tituloSeguro = (item.titulo || "").replace(/'/g, "\\'");
         return `
           <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('${item.imagem_url}', '${tituloSeguro}')">
@@ -355,21 +352,33 @@
 
     async function abrirGaleria() {
       const modal = document.getElementById("modal-galeria");
+      const container = document.getElementById("grade-galeria-completa");
       if (modal) modal.style.display = "flex";
-
-      renderizarGaleriaCompleta([]);
+      if (container) {
+        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>';
+      }
 
       const db = typeof getSupabase === "function" ? getSupabase() : null;
-      if (!db) return;
+      if (!db) {
+        if (container) {
+          container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Erro de ligação.</p>';
+        }
+        return;
+      }
 
       const { data, error } = await db
         .from("galeria_trabalhos")
         .select("*")
         .order("id", { ascending: false });
 
-      if (!error && data) {
-        renderizarGaleriaCompleta(data);
+      if (error) {
+        if (container) {
+          container.innerHTML = '<p style="color: #c0392b; grid-column: 1 / -1;">Erro ao carregar imagens.</p>';
+        }
+        return;
       }
+
+      renderizarGaleriaAdmin(data || []);
     }
 
     function fecharGaleria() {
