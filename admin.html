@@ -45,37 +45,63 @@
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
-      <!-- GESTÃO DE BARBEIROS -->
-      <div class="card" style="max-width:100%; margin:0;">
-        <h2>✂️ GESTÃO DE BARBEIROS</h2>
-        <div class="form-group" style="margin-top:15px;">
-          <label>Barbeiros cadastrados:</label>
-          <div id="lista-barbeiros-admin" style="max-height: 150px; overflow-y: auto; background:#111; border:1px solid #333; border-radius:5px; margin-top:5px;">
-            <!-- Barbeiros via JS -->
+      <!-- COLUNA ESQUERDA: BARBEIROS, CLIENTES E IMAGENS -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <!-- GESTÃO DE BARBEIROS -->
+        <div class="card" style="max-width:100%; margin:0;">
+          <h2>✂️ GESTÃO DE BARBEIROS</h2>
+          <div class="form-group" style="margin-top:15px;">
+            <label>Barbeiros cadastrados:</label>
+            <div id="lista-barbeiros-admin" style="max-height: 150px; overflow-y: auto; background:#111; border:1px solid #333; border-radius:5px; margin-top:5px;">
+              <!-- Barbeiros via JS -->
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="novo-barbeiro-nome" placeholder="Nome do novo barbeiro">
+          </div>
+
+          <button class="btn-primary" style="background:#1e8449; margin-bottom:10px;" onclick="cadastrarBarbeiroAdmin()">+ Cadastrar Novo Barbeiro</button>
+
+          <!-- CARD CONTADOR DE CLIENTES CADASTRADOS + GERIR / EXCLUIR CLIENTE -->
+          <div id="card-clientes-cadastrados" class="card" onclick="alternarListaClientes()" style="max-width:100%; margin: 10px 0; text-align:center; padding:12px; background:#111; border:1px solid #333; cursor:pointer;">
+            <span style="font-size:0.75rem; color:#aaa; text-transform:uppercase;">CLIENTES CADASTRADOS</span>
+            <h2 id="stat-clientes" style="font-size:1.8rem; margin-top:4px; color:#f39c12;">0</h2>
+            <small style="display:block; color:#bbb; font-size:0.75rem; margin-bottom:8px;">Clique para ver e excluir cliente</small>
+
+            <div id="painel-gerir-clientes" class="hidden" onclick="event.stopPropagation()" style="margin-top:10px; text-align:left; border-top:1px solid #2a2a2a; padding-top:10px;">
+              <label for="select-cliente-excluir" style="display:block; font-size:0.8rem; color:#ccc; margin-bottom:6px;">Selecione um cliente:</label>
+              <select id="select-cliente-excluir" style="width:100%; padding:8px; background:#181818; color:#fff; border:1px solid #333; border-radius:4px; margin-bottom:10px;">
+                <option value="">Carregando clientes...</option>
+              </select>
+              <button type="button" class="btn-primary" style="background:#c0392b; margin:0;" onclick="excluirClienteSelecionado()">Excluir Cliente</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" style="background:#c0392b;" onclick="excluirBarbeiroSelecionado()">Excluir Barbeiro Selecionado</button>
+        </div>
+
+        <!-- GESTÃO DE IMAGENS DA GALERIA -->
+        <div class="card" style="max-width:100%; margin:0;">
+          <h2>🖼️ GESTÃO DE IMAGENS</h2>
+          <form onsubmit="adicionarImagemGaleria(event)" style="margin-top:12px;">
+            <div class="form-group">
+              <label for="titulo-imagem-galeria">Título / legenda da foto</label>
+              <input type="text" id="titulo-imagem-galeria" placeholder="Ex: Corte Degradê Navalhado" required>
+            </div>
+            <div class="form-group">
+              <label for="arquivo-imagem-galeria">Escolher imagem</label>
+              <input type="file" id="arquivo-imagem-galeria" accept="image/*" required style="width:100%; padding:8px; background:#111; color:#ccc; border:1px solid #333; border-radius:4px; box-sizing:border-box;">
+            </div>
+            <button type="submit" id="btn-enviar-imagem" class="btn-primary" style="background:#f39c12; color:#121212;">+ Adicionar Imagem</button>
+          </form>
+
+          <div style="margin-top:16px;">
+            <label style="display:block; font-size:0.85rem; color:#ccc; margin-bottom:6px;">Imagens publicadas:</label>
+            <div id="lista-imagens-admin" style="max-height: 220px; overflow-y: auto; background:#111; border:1px solid #333; border-radius:5px; padding:8px;">
+              <div style="color:#888; font-size:0.85rem;">A carregar imagens...</div>
+            </div>
           </div>
         </div>
-        <div class="form-group">
-          <input type="text" id="novo-barbeiro-nome" placeholder="Nome do novo barbeiro">
-        </div>
-
-        <button class="btn-primary" style="background:#1e8449; margin-bottom:10px;" onclick="cadastrarBarbeiroAdmin()">+ Cadastrar Novo Barbeiro</button>
-
-        <!-- CARD CONTADOR DE CLIENTES CADASTRADOS + GERIR / EXCLUIR CLIENTE -->
-        <div id="card-clientes-cadastrados" class="card" onclick="alternarListaClientes()" style="max-width:100%; margin: 10px 0; text-align:center; padding:12px; background:#111; border:1px solid #333; cursor:pointer;">
-          <span style="font-size:0.75rem; color:#aaa; text-transform:uppercase;">CLIENTES CADASTRADOS</span>
-          <h2 id="stat-clientes" style="font-size:1.8rem; margin-top:4px; color:#f39c12;">0</h2>
-          <small style="display:block; color:#bbb; font-size:0.75rem; margin-bottom:8px;">Clique para ver e excluir cliente</small>
-
-          <div id="painel-gerir-clientes" class="hidden" onclick="event.stopPropagation()" style="margin-top:10px; text-align:left; border-top:1px solid #2a2a2a; padding-top:10px;">
-            <label for="select-cliente-excluir" style="display:block; font-size:0.8rem; color:#ccc; margin-bottom:6px;">Selecione um cliente:</label>
-            <select id="select-cliente-excluir" style="width:100%; padding:8px; background:#181818; color:#fff; border:1px solid #333; border-radius:4px; margin-bottom:10px;">
-              <option value="">Carregando clientes...</option>
-            </select>
-            <button type="button" class="btn-primary" style="background:#c0392b; margin:0;" onclick="excluirClienteSelecionado()">Excluir Cliente</button>
-          </div>
-        </div>
-
-        <button class="btn-primary" style="background:#c0392b;" onclick="excluirBarbeiroSelecionado()">Excluir Barbeiro Selecionado</button>
       </div>
 
       <!-- TODOS OS AGENDAMENTOS -->
@@ -126,6 +152,7 @@
       await carregarBarbeirosAdmin();
       await carregarAgendamentosAdmin();
       await carregarClientesAdmin();
+      await carregarImagensAdmin();
     }
 
     async function carregarBarbeirosAdmin() {
@@ -307,6 +334,122 @@
       } else {
         alert("Cliente excluído com sucesso!");
         await carregarClientesAdmin();
+      }
+    }
+
+    async function adicionarImagemGaleria(event) {
+      event.preventDefault();
+      const tituloInput = document.getElementById("titulo-imagem-galeria");
+      const arquivoInput = document.getElementById("arquivo-imagem-galeria");
+      const btn = document.getElementById("btn-enviar-imagem");
+
+      const titulo = tituloInput ? tituloInput.value.trim() : "";
+      const arquivo = arquivoInput && arquivoInput.files ? arquivoInput.files[0] : null;
+
+      if (!titulo || !arquivo) {
+        return alert("Preencha o título e selecione uma imagem.");
+      }
+
+      try {
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "A enviar...";
+        }
+
+        const ext = (arquivo.name.split(".").pop() || "png").toLowerCase();
+        const nomeArquivo = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+        const { error: uploadError } = await _supabase.storage
+          .from("galeria")
+          .upload(nomeArquivo, arquivo, { contentType: arquivo.type || "image/png" });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = _supabase.storage
+          .from("galeria")
+          .getPublicUrl(nomeArquivo);
+
+        const imagemUrl = urlData?.publicUrl;
+        if (!imagemUrl) throw new Error("Não foi possível obter a URL pública da imagem.");
+
+        const { error: insertError } = await _supabase
+          .from("galeria_trabalhos")
+          .insert([{ titulo, imagem_url: imagemUrl }]);
+
+        if (insertError) throw insertError;
+
+        alert("Imagem adicionada à galeria!");
+        tituloInput.value = "";
+        arquivoInput.value = "";
+        await carregarImagensAdmin();
+      } catch (err) {
+        alert("Erro ao adicionar imagem: " + (err.message || "Verifique o bucket 'galeria' e a tabela 'galeria_trabalhos' no Supabase."));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "+ Adicionar Imagem";
+        }
+      }
+    }
+
+    async function carregarImagensAdmin() {
+      const container = document.getElementById("lista-imagens-admin");
+      if (!container) return;
+
+      const { data, error } = await _supabase
+        .from("galeria_trabalhos")
+        .select("*")
+        .order("id", { ascending: false });
+
+      if (error) {
+        container.innerHTML = '<div style="color:#c0392b; font-size:0.85rem;">Erro ao carregar imagens.</div>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div style="color:#888; font-size:0.85rem;">Nenhuma imagem adicionada ainda.</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      data.forEach((img) => {
+        const linha = document.createElement("div");
+        linha.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px; border-bottom:1px solid #222;";
+
+        const esquerda = document.createElement("div");
+        esquerda.style.cssText = "display:flex; align-items:center; gap:8px; min-width:0;";
+
+        const thumb = document.createElement("img");
+        thumb.src = img.imagem_url;
+        thumb.alt = img.titulo;
+        thumb.style.cssText = "width:42px; height:42px; object-fit:cover; border-radius:4px; flex-shrink:0;";
+
+        const nome = document.createElement("span");
+        nome.textContent = img.titulo;
+        nome.style.cssText = "font-size:0.85rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
+
+        esquerda.appendChild(thumb);
+        esquerda.appendChild(nome);
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.type = "button";
+        btnExcluir.textContent = "Excluir";
+        btnExcluir.style.cssText = "background:#c0392b; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem; flex-shrink:0;";
+        btnExcluir.onclick = () => excluirImagemGaleria(img.id);
+
+        linha.appendChild(esquerda);
+        linha.appendChild(btnExcluir);
+        container.appendChild(linha);
+      });
+    }
+
+    async function excluirImagemGaleria(id) {
+      if (!confirm("Deseja remover esta imagem da galeria?")) return;
+      const { error } = await _supabase.from("galeria_trabalhos").delete().eq("id", id);
+      if (error) {
+        alert("Erro ao remover imagem: " + error.message);
+      } else {
+        await carregarImagensAdmin();
       }
     }
   </script>
