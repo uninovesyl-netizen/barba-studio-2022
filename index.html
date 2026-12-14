@@ -49,7 +49,7 @@
       filter: invert(72%) sepia(67%) saturate(1650%) hue-rotate(356deg) brightness(102%) contrast(98%);
     }
 
-    /* Modais controlados diretamente por display inline via JS */
+    /* Modais */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -66,26 +66,42 @@
     #modal-galeria {
       z-index: 999;
     }
-    #modal-mais-imagens {
-      z-index: 1000;
-    }
     #modal-imagem-ampliada {
       z-index: 1001;
       flex-direction: column;
     }
 
-    /* Grade 2x2 com todos os cards do mesmo tamanho */
-    .grade-galeria-2x2 {
+    /* Caixa da galeria com rolagem vertical contínua até a última imagem */
+    .caixa-galeria-rolagem {
+      background: #181818;
+      border: 1px solid #f39c12;
+      padding: 24px;
+      border-radius: 10px;
+      max-width: 920px;
+      width: 95%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .grade-galeria-infinita {
       display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 16px !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 12px !important;
       width: 100% !important;
-      margin-bottom: 24px !important;
+      overflow-y: auto !important;
+      padding-right: 4px !important;
+      margin-bottom: 20px !important;
+      flex: 1 1 auto !important;
+      min-height: 120px !important;
+      scrollbar-width: thin;
+      scrollbar-color: #f39c12 #121212;
     }
     .card-foto-galeria {
       background: #222 !important;
       width: 100% !important;
-      height: 190px !important;
+      height: 135px !important;
       border-radius: 6px !important;
       overflow: hidden !important;
       border: 1px solid #444 !important;
@@ -97,6 +113,11 @@
       box-sizing: border-box !important;
       padding: 0 !important;
       margin: 0 !important;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card-foto-galeria:hover {
+      border-color: #f39c12 !important;
+      transform: scale(1.02);
     }
     .card-foto-galeria img {
       width: 100% !important;
@@ -109,24 +130,14 @@
       bottom: 0 !important;
       left: 0 !important;
       right: 0 !important;
-      background: rgba(0, 0, 0, 0.78) !important;
+      background: rgba(0, 0, 0, 0.8) !important;
       color: #fff !important;
-      font-size: 0.85rem !important;
-      padding: 6px 8px !important;
+      font-size: 0.78rem !important;
+      padding: 5px 6px !important;
       text-align: center !important;
       white-space: nowrap !important;
       overflow: hidden !important;
       text-overflow: ellipsis !important;
-    }
-    .rodape-botoes-galeria {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: center !important;
-      align-items: center !important;
-      gap: 16px !important;
-      flex-wrap: wrap !important;
-      width: 100% !important;
-      margin-top: 8px !important;
     }
 
     @media (max-width: 950px) {
@@ -142,9 +153,9 @@
       .bloco-lateral { order: 2; }
       .bloco-horario { order: 3; }
     }
-    @media (max-width: 600px) {
-      .grade-galeria-2x2 {
-        grid-template-columns: 1fr !important;
+    @media (max-width: 720px) {
+      .grade-galeria-infinita {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
     }
   </style>
@@ -292,53 +303,18 @@
 
   </div>
 
-  <!-- MODAL GALERIA (GRADE 2x2) -->
+  <!-- MODAL GALERIA (ROLAGEM CONTÍNUA ATÉ A ÚLTIMA IMAGEM) -->
   <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
-    <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 28px; border-radius: 10px; max-width: 820px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: center; box-sizing: border-box;">
-      <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos em Destaque</h3>
-      <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 18px;">Clique na foto para ver ampliada</p>
+    <div class="caixa-galeria-rolagem" onclick="event.stopPropagation()">
+      <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos</h3>
+      <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 16px;">Role para baixo para ver todas as fotos • Clique para ampliar</p>
 
-      <div class="grade-galeria-2x2">
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('corte-degrade.png', 'Corte Degradê')">
-          <img src="corte-degrade.png" alt="Corte Degradê">
-          <span class="legenda-foto-galeria">Corte Degradê</span>
-        </div>
-
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Barba-Alinhada.png', 'Barba Alinhada')">
-          <img src="Barba-Alinhada.png" alt="Barba Alinhada">
-          <span class="legenda-foto-galeria">Barba Alinhada</span>
-        </div>
-
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Cabelos-Classico.png', 'Cabelos Clássico')">
-          <img src="Cabelos-Classico.png" alt="Cabelos Clássico">
-          <span class="legenda-foto-galeria">Cabelos Clássico</span>
-        </div>
-
-        <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('Acabamento-Perfeito-navalha.png', 'Acabamento Perfeito Navalha')">
-          <img src="Acabamento-Perfeito-navalha.png" alt="Acabamento Perfeito Navalha">
-          <span class="legenda-foto-galeria">Acabamento Perfeito Navalha</span>
-        </div>
+      <div id="grade-galeria-completa" class="grade-galeria-infinita">
+        <!-- Preenchido via JS -->
       </div>
 
-      <div class="rodape-botoes-galeria">
-        <button type="button" onclick="fecharGaleria()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; min-width: 140px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar</button>
-        <button type="button" onclick="abrirMaisImagens()" style="background: #f39c12; color: #121212; border: none; border-radius: 6px; width: auto; min-width: 140px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">🖼️ Imagens</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL / JANELA DE IMAGENS ADICIONADAS PELO ADMIN -->
-  <div id="modal-mais-imagens" class="modal-overlay" onclick="fecharMaisImagens()">
-    <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 28px; border-radius: 10px; max-width: 820px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: center; box-sizing: border-box;">
-      <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">🖼️ Mais Imagens</h3>
-      <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 18px;">Clique na foto para ver ampliada</p>
-
-      <div id="lista-imagens-dinamicas" class="grade-galeria-2x2">
-        <p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>
-      </div>
-
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <button type="button" onclick="fecharMaisImagens()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar Imagens</button>
+      <div style="display: flex; justify-content: center; flex-shrink: 0;">
+        <button type="button" onclick="fecharGaleria()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; min-width: 150px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar</button>
       </div>
     </div>
   </div>
@@ -354,41 +330,19 @@
 
   <script src="script.js"></script>
   <script>
-    function abrirGaleria() {
-      const modal = document.getElementById("modal-galeria");
-      if (modal) modal.style.display = "flex";
-    }
+    const FOTOS_FIXAS = [
+      { imagem_url: "corte-degrade.png", titulo: "Corte Degradê" },
+      { imagem_url: "Barba-Alinhada.png", titulo: "Barba Alinhada" },
+      { imagem_url: "Cabelos-Classico.png", titulo: "Cabelos Clássico" },
+      { imagem_url: "Acabamento-Perfeito-navalha.png", titulo: "Acabamento Perfeito Navalha" }
+    ];
 
-    function fecharGaleria() {
-      const modal = document.getElementById("modal-galeria");
-      if (modal) modal.style.display = "none";
-    }
-
-    async function abrirMaisImagens() {
-      const modal = document.getElementById("modal-mais-imagens");
-      const container = document.getElementById("lista-imagens-dinamicas");
-      if (modal) modal.style.display = "flex";
+    function renderizarGaleriaCompleta(fotosAdmin) {
+      const container = document.getElementById("grade-galeria-completa");
       if (!container) return;
 
-      container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>';
-
-      const db = typeof getSupabase === "function" ? getSupabase() : null;
-      if (!db) {
-        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Erro de ligação.</p>';
-        return;
-      }
-
-      const { data, error } = await db
-        .from("galeria_trabalhos")
-        .select("*")
-        .order("id", { ascending: false });
-
-      if (error || !data || data.length === 0) {
-        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Nenhuma imagem adicionada ainda.</p>';
-        return;
-      }
-
-      container.innerHTML = data.map((item) => {
+      const todas = [...FOTOS_FIXAS, ...(fotosAdmin || [])];
+      container.innerHTML = todas.map((item) => {
         const tituloSeguro = (item.titulo || "").replace(/'/g, "\\'");
         return `
           <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('${item.imagem_url}', '${tituloSeguro}')">
@@ -399,8 +353,27 @@
       }).join("");
     }
 
-    function fecharMaisImagens() {
-      const modal = document.getElementById("modal-mais-imagens");
+    async function abrirGaleria() {
+      const modal = document.getElementById("modal-galeria");
+      if (modal) modal.style.display = "flex";
+
+      renderizarGaleriaCompleta([]);
+
+      const db = typeof getSupabase === "function" ? getSupabase() : null;
+      if (!db) return;
+
+      const { data, error } = await db
+        .from("galeria_trabalhos")
+        .select("*")
+        .order("id", { ascending: false });
+
+      if (!error && data) {
+        renderizarGaleriaCompleta(data);
+      }
+    }
+
+    function fecharGaleria() {
+      const modal = document.getElementById("modal-galeria");
       if (modal) modal.style.display = "none";
     }
 
