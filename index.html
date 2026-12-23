@@ -6,164 +6,6 @@
   <title>Barba Studio - Agendamentos</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body {
-      margin: 0;
-      background-color: #121212;
-      color: #fff;
-      font-family: sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    .topo-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      max-width: 1300px;
-      margin: 0 auto;
-    }
-    .botoes-topo-esq {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .grid-principal {
-      display: grid;
-      grid-template-columns: 320px 1fr 320px;
-      gap: 30px;
-      align-items: center;
-      max-width: 1300px;
-      width: 100%;
-      margin: 20px auto;
-    }
-    .bloco-lateral, .bloco-central, .bloco-horario {
-      width: 100%;
-    }
-
-    /* Ícone do calendário dourado */
-    #data-agendamento {
-      color-scheme: dark;
-    }
-    #data-agendamento::-webkit-calendar-picker-indicator {
-      cursor: pointer;
-      filter: invert(72%) sepia(67%) saturate(1650%) hue-rotate(356deg) brightness(102%) contrast(98%);
-    }
-
-    /* Modais */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.9);
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    #modal-galeria {
-      z-index: 999;
-    }
-    #modal-imagem-ampliada {
-      z-index: 1001;
-      flex-direction: column;
-    }
-
-    /* Caixa da galeria com rolagem vertical contínua até a última imagem */
-    .caixa-galeria-rolagem {
-      background: #181818;
-      border: 1px solid #f39c12;
-      padding: 24px;
-      border-radius: 10px;
-      max-width: 920px;
-      width: 95%;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-      box-sizing: border-box;
-    }
-    .grade-galeria-infinita {
-      display: grid !important;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 12px !important;
-      width: 100% !important;
-      overflow-y: auto !important;
-      padding-right: 4px !important;
-      margin-bottom: 20px !important;
-      flex: 1 1 auto !important;
-      min-height: 120px !important;
-      scrollbar-width: thin;
-      scrollbar-color: #f39c12 #121212;
-    }
-    .card-foto-galeria {
-      background: #222 !important;
-      width: 100% !important;
-      height: 135px !important;
-      border-radius: 6px !important;
-      overflow: hidden !important;
-      border: 1px solid #444 !important;
-      position: relative !important;
-      cursor: zoom-in !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      box-sizing: border-box !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .card-foto-galeria:hover {
-      border-color: #f39c12 !important;
-      transform: scale(1.02);
-    }
-    .card-foto-galeria img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      display: block !important;
-    }
-    .legenda-foto-galeria {
-      position: absolute !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      background: rgba(0, 0, 0, 0.8) !important;
-      color: #fff !important;
-      font-size: 0.78rem !important;
-      padding: 5px 6px !important;
-      text-align: center !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-    }
-
-    @media (max-width: 950px) {
-      .grid-principal {
-        grid-template-columns: 1fr !important;
-        gap: 20px;
-      }
-      .topo-container {
-        flex-direction: column;
-        gap: 15px;
-      }
-      .bloco-central { order: 1; }
-      .bloco-lateral { order: 2; }
-      .bloco-horario { order: 3; }
-    }
-    @media (max-width: 720px) {
-      .grade-galeria-infinita {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -174,7 +16,7 @@
       <a href="admin.html" class="btn-topo" style="background: #f39c12; color: #121212; padding: 10px 22px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.95rem;">Admin</a>
     </div>
 
-    <div style="text-align: center; background: rgba(18, 18, 18, 0.85); border: 1px solid #2a2a2a; padding: 15px 30px; border-radius: 10px; width: 100%; max-width: 450px;">
+    <div class="cabecalho-logo">
       <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
         <span style="font-size: 2rem;">✂️</span>
         <h1 style="font-size: 1.6rem; color: #f39c12; margin: 0; letter-spacing: 2px;">BARBA STUDIO</h1>
@@ -182,40 +24,26 @@
       <span style="font-size: 0.75rem; color: #bbb; letter-spacing: 4px; display: block; margin-top: 4px;">ESTILO • RESPEITO • VOCÊ</span>
     </div>
 
-    <div></div>
+    <div class="espaco-topo-dir"></div>
   </div>
 
-  <!-- CORPO PRINCIPAL -->
-  <div class="grid-principal">
+  <!-- FAIXA CENTRAL SUPERIOR: CARTÕES DO SISTEMA (BOAS-VINDAS, LOGIN, AGENDAMENTO) -->
+  <section class="faixa-boas-vindas">
+    <div class="bloco-central">
 
-    <!-- COLUNA ESQUERDA: REDES SOCIAIS + BOTÃO NOSSOS TRABALHOS -->
-    <div class="bloco-lateral" style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="background: rgba(18, 18, 18, 0.88); border: 1px solid #2a2a2a; border-radius: 10px; padding: 25px;">
-        <h3 style="color: #f39c12; font-size: 1.05rem; margin-top: 0; margin-bottom: 18px; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px; text-align: center;">🔗 Acompanhe-nos</h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="https://instagram.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📸 Instagram</a>
-          <a href="https://facebook.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📘 Facebook</a>
-          <a href="https://tiktok.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">🎬 TikTok</a>
+      <!-- CARD 1: BOAS-VINDAS -->
+      <div id="card-boas-vindas" class="card card-topo-centro">
+        <h2>Bem-vindo ao Barba Studio</h2>
+        <p>Para realizar um agendamento você precisa criar uma conta e fazer login no nosso sistema.</p>
+        <div class="acoes-boas-vindas">
+          <button type="button" class="btn-primary" style="background: #27ae60;" onclick="mostrarTela('card-cadastro')">Criar Conta</button>
+          <button type="button" class="btn-primary" style="background: #f39c12; color: #121212;" onclick="mostrarTela('card-login')">Entrar</button>
+          <button type="button" class="btn-secondary" onclick="mostrarTela('card-esqueci')">Esqueci Senha</button>
         </div>
       </div>
 
-      <button type="button" onclick="abrirGaleria()" style="width: 100%; background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; color: #f39c12; padding: 14px 20px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: bold;">📸 Nossos Trabalhos</button>
-    </div>
-
-    <!-- COLUNA CENTRAL: CARTÕES DO SISTEMA -->
-    <div class="bloco-central" style="display: flex; justify-content: center; align-items: center; width: 100%;">
-
-      <!-- CARD 1: BOAS-VINDAS -->
-      <div id="card-boas-vindas" class="card" style="width: 100%; max-width: 420px; box-sizing: border-box;">
-        <h2>Bem-vindo ao Barba Studio</h2>
-        <p>Para realizar um agendamento você precisa criar uma conta e fazer login no nosso sistema.</p>
-        <button class="btn-primary" style="background: #27ae60;" onclick="mostrarTela('card-cadastro')">Criar Conta</button>
-        <button class="btn-primary" style="background: #f39c12; color: #121212;" onclick="mostrarTela('card-login')">Entrar</button>
-        <button class="btn-secondary" onclick="mostrarTela('card-esqueci')">Esqueci Senha</button>
-      </div>
-
       <!-- CARD 2: LOGIN -->
-      <div id="card-login" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
+      <div id="card-login" class="card card-topo-centro hidden">
         <h2>Entrar na Conta</h2>
         <form onsubmit="fazerLogin(event)">
           <div class="form-group">
@@ -226,13 +54,13 @@
             <label>Senha</label>
             <input type="password" id="login-senha" placeholder="********" required>
           </div>
-          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212;">Entrar</button>
+          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212; width: 100%;">Entrar</button>
         </form>
-        <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
+        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
       <!-- CARD 3: CADASTRO -->
-      <div id="card-cadastro" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
+      <div id="card-cadastro" class="card card-topo-centro hidden">
         <h2>Criar Nova Conta</h2>
         <form onsubmit="cadastrarCliente(event)">
           <div class="form-group">
@@ -251,26 +79,26 @@
             <label>Senha de Acesso</label>
             <input type="password" id="cadastro-senha" placeholder="********" required>
           </div>
-          <button type="submit" class="btn-primary" style="background: #27ae60;">Cadastrar Conta</button>
+          <button type="submit" class="btn-primary" style="background: #27ae60; width: 100%;">Cadastrar Conta</button>
         </form>
-        <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
+        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
       <!-- CARD 4: RECUPERAR SENHA -->
-      <div id="card-esqueci" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
+      <div id="card-esqueci" class="card card-topo-centro hidden">
         <h2>Recuperar Senha</h2>
         <form onsubmit="recuperarSenhaSms(event)">
           <div class="form-group">
             <label>Telemóvel / Celular registado</label>
             <input type="text" id="esqueci-telefone" placeholder="11999999999" required>
           </div>
-          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212;">Recuperar por SMS</button>
+          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212; width: 100%;">Recuperar por SMS</button>
         </form>
-        <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
+        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
       <!-- CARD 5: AGENDAMENTO -->
-      <div id="card-agendamento" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
+      <div id="card-agendamento" class="card card-topo-centro hidden">
         <h2>Agendar Corte</h2>
         <form onsubmit="realizarAgendamento(event)">
           <div class="form-group">
@@ -291,23 +119,73 @@
             <label>Horário</label>
             <input type="time" id="hora-agendamento" required>
           </div>
-          <button type="submit" class="btn-primary" style="background: #27ae60;">Confirmar Agendamento</button>
+          <button type="submit" class="btn-primary" style="background: #27ae60; width: 100%;">Confirmar Agendamento</button>
         </form>
-        <button class="link-voltar" onclick="sairCliente()">Sair</button>
+        <button type="button" class="link-voltar" onclick="sairCliente()">Sair</button>
       </div>
+
     </div>
+  </section>
+
+  <!-- CORPO PRINCIPAL: REDES SOCIAIS | SERVIÇOS E PREÇOS | HORÁRIO -->
+  <main class="grid-principal">
+
+    <!-- COLUNA ESQUERDA: REDES SOCIAIS + BOTÃO NOSSOS TRABALHOS -->
+    <div class="bloco-lateral" style="display: flex; flex-direction: column; gap: 15px;">
+      <div class="painel-escuro">
+        <h3 class="titulo-painel">🔗 Acompanhe-nos</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="https://instagram.com" target="_blank" class="btn-social">📸 Instagram</a>
+          <a href="https://facebook.com" target="_blank" class="btn-social">📘 Facebook</a>
+          <a href="https://tiktok.com" target="_blank" class="btn-social">🎬 TikTok</a>
+        </div>
+      </div>
+
+      <button type="button" onclick="abrirGaleria()" class="btn-galeria">📸 Nossos Trabalhos</button>
+    </div>
+
+    <!-- COLUNA CENTRAL: CAIXA DE SERVIÇOS E PREÇOS -->
+    <section class="bloco-servicos painel-escuro painel-servicos">
+      <h3 class="titulo-painel">✂️ Serviços e Preços</h3>
+      <ul class="lista-servicos">
+        <li>
+          <span>Corte Clássico</span>
+          <span class="preco">R$ 40,00</span>
+        </li>
+        <li>
+          <span>Corte Degradê</span>
+          <span class="preco">R$ 45,00</span>
+        </li>
+        <li>
+          <span>Barba Alinhada</span>
+          <span class="preco">R$ 35,00</span>
+        </li>
+        <li>
+          <span>Corte + Barba</span>
+          <span class="preco">R$ 70,00</span>
+        </li>
+        <li>
+          <span>Acabamento na Navalha</span>
+          <span class="preco">R$ 20,00</span>
+        </li>
+        <li>
+          <span>Luzes</span>
+          <span class="preco">R$ 80,00</span>
+        </li>
+      </ul>
+    </section>
 
     <!-- COLUNA DIREITA: HORÁRIO DE ATENDIMENTO -->
     <div class="bloco-horario">
-      <div style="background: rgba(18, 18, 18, 0.88); border: 1px solid #2a2a2a; border-radius: 10px; padding: 25px; text-align: center;">
-        <h3 style="color: #f39c12; font-size: 1.05rem; margin-top: 0; margin-bottom: 18px; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px;">★ Horário de Atendimento</h3>
+      <div class="painel-escuro" style="text-align: center;">
+        <h3 class="titulo-painel">★ Horário de Atendimento</h3>
         <p style="color: #bbb; font-size: 0.9rem; margin-bottom: 6px;">Segunda a Sábado:</p>
         <p style="color: #fff; font-size: 1.15rem; font-weight: bold; margin-top: 0; margin-bottom: 16px;">09:00 - 21:00</p>
         <p style="color: #999; font-size: 0.85rem; margin: 0; line-height: 1.4;">Venha dar um novo visual ao seu estilo com os melhores profissionais.</p>
       </div>
     </div>
 
-  </div>
+  </main>
 
   <!-- MODAL GALERIA (APENAS IMAGENS SALVAS NO BANCO, ROLAGEM ATÉ A ÚLTIMA) -->
   <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
@@ -320,7 +198,7 @@
       </div>
 
       <div style="display: flex; justify-content: center; flex-shrink: 0;">
-        <button type="button" onclick="fecharGaleria()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; min-width: 150px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar</button>
+        <button type="button" onclick="fecharGaleria()" class="btn-fechar-modal">Fechar</button>
       </div>
     </div>
   </div>
@@ -330,7 +208,7 @@
     <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 20px; border-radius: 10px; max-width: 650px; width: 95%; text-align: center; box-sizing: border-box;">
       <h3 id="titulo-imagem-ampliada" style="color: #f39c12; margin-top: 0; margin-bottom: 14px;"></h3>
       <img id="foto-ampliada-src" src="" alt="" style="max-width: 100%; max-height: 65vh; border-radius: 6px; display: block; margin: 0 auto 18px auto;">
-      <button type="button" onclick="fecharImagemAmpliada()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar Foto</button>
+      <button type="button" onclick="fecharImagemAmpliada()" class="btn-fechar-modal">Fechar Foto</button>
     </div>
   </div>
 
