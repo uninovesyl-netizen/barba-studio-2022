@@ -1,191 +1,138 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Império Variedades</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body style="background: #050505; color: #fff;">
-  <div id="app-header"></div>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-<section class="hero">
-  <div class="banner-container">
-    <div class="text-box">
-      <h2>Os melhores produtos com entrega rápida</h2>
-      <p><strong>💰 5% de desconto no Pix à Vista!</strong></p>
-      <p>✔ Até 5x sem juros no cartão</p>
-      <p>✔ Ou até 10x com juros da operadora</p>
-    </div>
-    <div class="logo-box">
-     <div class="logo-brilho-entrada">
-  <img src="img/uploads/logo_imperio.png" class="banner-logo" alt="Império Variedades">
-</div>
-    </div>
-  </div>
-</section>
-
-<section class="container-fluid my-4 px-2 px-md-4">
-  <h2 id="titulo-vitrine" class="gold mb-4 text-center">Produtos em Destaque</h2>
-  <div id="grade-produtos" class="row g-2 g-md-4">
-    <div class="col-12 text-center text-secondary py-4">Carregando produtos...</div>
-  </div>
-  <nav aria-label="Navegação de páginas" class="my-4">
-    <ul id="paginacao-produtos" class="pagination justify-content-center flex-wrap gap-1"></ul>
-  </nav>
-</section>
-
-  <div id="app-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/supabase-app.js"></script>
-  <script>
-let todosProdutos = [];
-let produtosFiltrados = [];
-
-const COLUNAS_POR_LINHA = 6;
-const LINHAS_POR_PAGINA = 10;
-const ITENS_POR_PAGINA = COLUNAS_POR_LINHA * LINHAS_POR_PAGINA; // 60 produtos (10 linhas de 6)
-const MINIMO_VITRINE_INICIAL = 12; // Preenche 2 linhas com a logo caso haja poucos itens na página 1
-
-function criarCardProduto(prod) {
-  return `
-    <div class="col-4 col-md-4 col-lg-2 mb-3 mb-md-4">
-      <div class="produto-card text-center p-1 p-md-2 border rounded h-100 d-flex flex-column justify-content-between">
-        <div>
-          <a href="produto.html?id=${prod.id}" class="text-decoration-none">
-            <img src="${resolverImagem(prod.imagem)}" alt="${prod.nome || ''}" class="img-fluid mb-1 mb-md-2 w-100" style="height: 110px; object-fit: cover;" onerror="this.src='img/uploads/logo_imperio.png'">
-            <h5 class="mt-1 text-white" style="font-size: 0.78rem; line-height: 1.15;">${prod.nome || ''}</h5>
-          </a>
-        </div>
-        <div>
-          <div class="preco text-warning fw-bold mb-1 mb-md-2" style="font-size: 0.8rem;">${formatarMoeda(prod.preco)}</div>
-          <a href="produto.html?id=${prod.id}" class="btn btn-warning btn-sm w-100 fw-bold" style="font-size: 0.72rem; padding: 4px 6px;">COMPRAR</a>
-        </div>
-      </div>
-    </div>
-  `;
+body { 
+  background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)), url('fundo.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #e0e0e0; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  min-height: 100vh; 
+  padding: 20px; 
 }
 
-function criarCardPlaceholder() {
-  return `
-    <div class="col-4 col-md-4 col-lg-2 mb-3 mb-md-4">
-      <div class="produto-card text-center p-1 p-md-2 border rounded h-100 d-flex flex-column justify-content-between">
-        <div>
-          <img src="img/uploads/logo_imperio.png" alt="Império Variedades" class="img-fluid mb-1 mb-md-2 w-100" style="height: 110px; object-fit: contain;">
-          <h5 class="mt-1 text-white-50" style="font-size: 0.78rem; line-height: 1.15;">Em breve</h5>
-        </div>
-        <div>
-          <div class="preco text-warning fw-bold mb-1 mb-md-2" style="font-size: 0.8rem;">&nbsp;</div>
-          <span class="btn btn-outline-warning btn-sm w-100 fw-bold disabled" style="font-size: 0.72rem; padding: 4px 6px;">NOVIDADE</span>
-        </div>
-      </div>
-    </div>
-  `;
+header { 
+  width: 100%; 
+  max-width: 500px; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  padding: 10px; 
+  border-bottom: 1px solid rgba(243, 156, 18, 0.3); 
 }
 
-function mudarPagina(novaPagina) {
-  renderizarPagina(novaPagina);
-  const vitrine = document.getElementById("titulo-vitrine");
-  if (vitrine) vitrine.scrollIntoView({ behavior: "smooth" });
+.logo-container { display: flex; align-items: center; gap: 12px; }
+.logo-container img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1px solid #f39c12; }
+.logo-container h1 { font-size: 1.2rem; color: #f39c12; font-weight: 700; letter-spacing: 0.5px; }
+.logo-container span { display: block; font-size: 0.6rem; color: #aaa; letter-spacing: 1.5px; }
+
+.btn-admin { 
+  background: transparent; 
+  border: 1px solid #f39c12; 
+  color: #f39c12; 
+  padding: 6px 14px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  text-decoration: none; 
+  font-size: 0.85rem; 
+  transition: all 0.3s;
+}
+.btn-admin:hover { background: #f39c12; color: #121212; }
+
+.card { 
+  background: rgba(22, 22, 22, 0.94); 
+  border: 1px solid rgba(243, 156, 18, 0.4); 
+  border-radius: 12px; 
+  width: 100%; 
+  max-width: 420px; 
+  padding: 30px; 
+  box-shadow: 0 8px 25px rgba(0,0,0,0.8); 
+  margin-top: 20px; 
+  backdrop-filter: blur(5px);
 }
 
-function renderizarPagina(pagina) {
-  const grade = document.getElementById("grade-produtos");
-  const pagEl = document.getElementById("paginacao-produtos");
+.card h2 { color: #f39c12; text-align: center; margin-bottom: 8px; font-size: 1.5rem; }
+.card p { text-align: center; color: #b0b0b0; font-size: 0.85rem; margin-bottom: 25px; line-height: 1.4; }
 
-  const totalPaginas = Math.max(1, Math.ceil(produtosFiltrados.length / ITENS_POR_PAGINA));
-  const p = Math.min(Math.max(1, pagina), totalPaginas);
-  const fatia = produtosFiltrados.slice((p - 1) * ITENS_POR_PAGINA, p * ITENS_POR_PAGINA);
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.8rem; color: #ccc; margin-bottom: 6px; font-weight: 500; }
+.form-group input, .form-group select { 
+  width: 100%; 
+  padding: 12px; 
+  background: rgba(30, 30, 30, 0.9); 
+  border: 1px solid #444; 
+  color: #fff; 
+  border-radius: 6px; 
+  font-size: 0.95rem; 
+}
+.form-group input:focus, .form-group select:focus { border-color: #f39c12; outline: none; background: #222; }
 
-  let htmlCards = fatia.map(criarCardProduto).join("");
+.btn-primary { 
+  flex: 1;
+  padding: 12px; 
+  background: #27ae60; 
+  color: white; 
+  border: none; 
+  border-radius: 6px; 
+  font-weight: bold; 
+  cursor: pointer; 
+  font-size: 0.95rem; 
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: #219653; }
 
-  // Na primeira página, completa até 12 espaços (2 linhas de 6) se houver menos de 12 produtos
-  if (p === 1 && fatia.length < MINIMO_VITRINE_INICIAL) {
-    const faltando = MINIMO_VITRINE_INICIAL - fatia.length;
-    for (let i = 0; i < faltando; i++) {
-      htmlCards += criarCardPlaceholder();
-    }
-  }
+.btn-secondary { 
+  flex: 1;
+  padding: 12px; 
+  background: #f39c12; 
+  color: #121212; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: #e08e0b; }
 
-  grade.innerHTML = htmlCards;
+.btn-outline { 
+  width: 100%;
+  padding: 11px; 
+  background: transparent; 
+  color: #f39c12; 
+  border: 1px solid #f39c12; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  margin-top: 10px; 
+  font-weight: bold; 
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: rgba(243, 156, 18, 0.15); }
 
-  // Paginação infinita: gera 1, 2, 3... automaticamente conforme o total de produtos
-  if (totalPaginas > 1) {
-    let htmlPag = `
-      <li class="page-item ${p === 1 ? 'disabled' : ''}">
-        <a class="page-link bg-dark text-warning border-warning" href="#" onclick="event.preventDefault(); mudarPagina(${p - 1})">&laquo;</a>
-      </li>
-    `;
+.link-voltar { display: block; text-align: center; margin-top: 15px; color: #aaa; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+.link-voltar:hover { color: #f39c12; }
 
-    for (let i = 1; i <= totalPaginas; i++) {
-      const ativo = i === p ? "bg-warning text-dark fw-bold border-warning" : "bg-dark text-warning border-warning";
-      htmlPag += `
-        <li class="page-item ${i === p ? 'active' : ''}">
-          <a class="page-link ${ativo}" href="#" onclick="event.preventDefault(); mudarPagina(${i})">${i}</a>
-        </li>
-      `;
-    }
+.hidden { display: none !important; }
 
-    htmlPag += `
-      <li class="page-item ${p === totalPaginas ? 'disabled' : ''}">
-        <a class="page-link bg-dark text-warning border-warning" href="#" onclick="event.preventDefault(); mudarPagina(${p + 1})">&raquo;</a>
-      </li>
-    `;
-
-    pagEl.innerHTML = htmlPag;
-  } else {
-    pagEl.innerHTML = "";
-  }
+/* EFEITO HOVER NAS REDES SOCIAIS */
+.btn-social:hover {
+  background: #f39c12 !important;
+  color: #121212 !important;
+  border-color: #f39c12 !important;
+  transform: translateX(3px);
 }
 
-async function iniciarVitrine() {
-  const params = new URLSearchParams(window.location.search);
-  const termo = (params.get("q") || "").trim().toLowerCase();
-  if (termo) {
-    const inp = document.getElementById("input-busca-topo");
-    if (inp) inp.value = params.get("q");
-    document.getElementById("titulo-vitrine").textContent = `Resultados para "${params.get("q")}"`;
-  }
-
-  let todos = [];
-  let inicio = 0;
-  const lote = 1000;
-  while (true) {
-    const { data, error } = await db
-      .from("produtos")
-      .select("*")
-      .eq("status", "ativo")
-      .order("id", { ascending: false })
-      .range(inicio, inicio + lote - 1);
-
-    if (error) {
-      document.getElementById("grade-produtos").innerHTML = `<div class="col-12 text-center text-danger py-4">Erro ao carregar produtos: ${error.message}</div>`;
-      return;
-    }
-
-    if (!data || data.length === 0) break;
-    todos = todos.concat(data);
-    if (data.length < lote) break;
-    inicio += lote;
-  }
-
-  todosProdutos = todos;
-  produtosFiltrados = termo
-    ? todosProdutos.filter(p => (p.nome || "").toLowerCase().includes(termo) || (p.descricao || "").toLowerCase().includes(termo))
-    : todosProdutos;
-
-  if (produtosFiltrados.length === 0 && termo) {
-    document.getElementById("grade-produtos").innerHTML = `<div class="col-12 text-center text-secondary py-4">Nenhum produto encontrado para "${params.get("q")}".</div>`;
-    return;
-  }
-
-  renderizarPagina(1);
+.btn-topo:hover {
+  background: #f39c12 !important;
+  color: #121212 !important;
 }
 
-document.addEventListener("DOMContentLoaded", iniciarVitrine);
-</script>
-</body>
-</html>
+/* RESPONSIVIDADE PARA TELEMÓVEIS */
+@media (max-width: 900px) {
+  .layout-principal {
+    grid-template-columns: 1fr !important;
+  }
+  .card-redes, .card-info-lateral {
+    display: none; /* Oculta as colunas laterais em ecrãs pequenos para focar no formulário */
+  }
+}
