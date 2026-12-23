@@ -1,288 +1,191 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barba Studio - Agendamentos</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Império Variedades</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body style="background: #050505; color: #fff;">
+  <div id="app-header"></div>
 
-  <!-- TOPO: BARBEIRO, ADMIN E CABEÇALHO -->
-  <div class="topo-container">
-    <div class="botoes-topo-esq">
-      <a href="barbeiro.html" class="btn-topo" style="background: #27ae60; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.95rem;">Barbeiro</a>
-      <a href="admin.html" class="btn-topo" style="background: #f39c12; color: #121212; padding: 10px 22px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.95rem;">Admin</a>
+<section class="hero">
+  <div class="banner-container">
+    <div class="text-box">
+      <h2>Os melhores produtos com entrega rápida</h2>
+      <p><strong>💰 5% de desconto no Pix à Vista!</strong></p>
+      <p>✔ Até 5x sem juros no cartão</p>
+      <p>✔ Ou até 10x com juros da operadora</p>
     </div>
-
-    <div class="cabecalho-logo">
-      <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
-        <span style="font-size: 2rem;">✂️</span>
-        <h1 style="font-size: 1.6rem; color: #f39c12; margin: 0; letter-spacing: 2px;">BARBA STUDIO</h1>
-      </div>
-      <span style="font-size: 0.75rem; color: #bbb; letter-spacing: 4px; display: block; margin-top: 4px;">ESTILO • RESPEITO • VOCÊ</span>
-    </div>
-
-    <div class="espaco-topo-dir"></div>
-  </div>
-
-  <!-- FAIXA CENTRAL SUPERIOR: CARTÕES DO SISTEMA (BOAS-VINDAS, LOGIN, AGENDAMENTO) -->
-  <section class="faixa-boas-vindas">
-    <div class="bloco-central">
-
-      <!-- CARD 1: BOAS-VINDAS -->
-      <div id="card-boas-vindas" class="card card-topo-centro">
-        <h2>Bem-vindo ao Barba Studio</h2>
-        <p>Para realizar um agendamento você precisa criar uma conta e fazer login no nosso sistema.</p>
-        <div class="acoes-boas-vindas">
-          <button type="button" class="btn-primary" style="background: #27ae60;" onclick="mostrarTela('card-cadastro')">Criar Conta</button>
-          <button type="button" class="btn-primary" style="background: #f39c12; color: #121212;" onclick="mostrarTela('card-login')">Entrar</button>
-          <button type="button" class="btn-secondary" onclick="mostrarTela('card-esqueci')">Esqueci Senha</button>
-        </div>
-      </div>
-
-      <!-- CARD 2: LOGIN -->
-      <div id="card-login" class="card card-topo-centro hidden">
-        <h2>Entrar na Conta</h2>
-        <form onsubmit="fazerLogin(event)">
-          <div class="form-group">
-            <label>Telemóvel / Celular</label>
-            <input type="text" id="login-telefone" placeholder="11999999999" required>
-          </div>
-          <div class="form-group">
-            <label>Senha</label>
-            <input type="password" id="login-senha" placeholder="********" required>
-          </div>
-          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212; width: 100%;">Entrar</button>
-        </form>
-        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
-      </div>
-
-      <!-- CARD 3: CADASTRO -->
-      <div id="card-cadastro" class="card card-topo-centro hidden">
-        <h2>Criar Nova Conta</h2>
-        <form onsubmit="cadastrarCliente(event)">
-          <div class="form-group">
-            <label>Nome Completo</label>
-            <input type="text" id="cadastro-nome" placeholder="Seu nome" required>
-          </div>
-          <div class="form-group">
-            <label>Telemóvel / Celular</label>
-            <input type="text" id="cadastro-telefone" placeholder="11999999999" required>
-          </div>
-          <div class="form-group">
-            <label>E-mail (Opcional)</label>
-            <input type="email" id="cadastro-email" placeholder="seuemail@exemplo.com">
-          </div>
-          <div class="form-group">
-            <label>Senha de Acesso</label>
-            <input type="password" id="cadastro-senha" placeholder="********" required>
-          </div>
-          <button type="submit" class="btn-primary" style="background: #27ae60; width: 100%;">Cadastrar Conta</button>
-        </form>
-        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
-      </div>
-
-      <!-- CARD 4: RECUPERAR SENHA -->
-      <div id="card-esqueci" class="card card-topo-centro hidden">
-        <h2>Recuperar Senha</h2>
-        <form onsubmit="recuperarSenhaSms(event)">
-          <div class="form-group">
-            <label>Telemóvel / Celular registado</label>
-            <input type="text" id="esqueci-telefone" placeholder="11999999999" required>
-          </div>
-          <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212; width: 100%;">Recuperar por SMS</button>
-        </form>
-        <button type="button" class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
-      </div>
-
-      <!-- CARD 5: AGENDAMENTO -->
-      <div id="card-agendamento" class="card card-topo-centro hidden">
-        <h2>Agendar Corte</h2>
-        <form onsubmit="realizarAgendamento(event)">
-          <div class="form-group">
-            <label>Cliente</label>
-            <input type="text" id="cliente-nome-input" readonly>
-          </div>
-          <div class="form-group">
-            <label>Barbeiro</label>
-            <select id="barbeiro-select" required>
-              <option value="">Carregando barbeiros...</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Data</label>
-            <input type="date" id="data-agendamento" required>
-          </div>
-          <div class="form-group">
-            <label>Horário</label>
-            <input type="time" id="hora-agendamento" required>
-          </div>
-          <button type="submit" class="btn-primary" style="background: #27ae60; width: 100%;">Confirmar Agendamento</button>
-        </form>
-        <button type="button" class="link-voltar" onclick="sairCliente()">Sair</button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CORPO PRINCIPAL: REDES SOCIAIS | SERVIÇOS E PREÇOS | HORÁRIO -->
-  <main class="grid-principal">
-
-    <!-- COLUNA ESQUERDA: REDES SOCIAIS + BOTÃO NOSSOS TRABALHOS -->
-    <div class="bloco-lateral" style="display: flex; flex-direction: column; gap: 15px;">
-      <div class="painel-escuro">
-        <h3 class="titulo-painel">🔗 Acompanhe-nos</h3>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="https://instagram.com" target="_blank" class="btn-social">📸 Instagram</a>
-          <a href="https://facebook.com" target="_blank" class="btn-social">📘 Facebook</a>
-          <a href="https://tiktok.com" target="_blank" class="btn-social">🎬 TikTok</a>
-        </div>
-      </div>
-
-      <button type="button" onclick="abrirGaleria()" class="btn-galeria">📸 Nossos Trabalhos</button>
-    </div>
-
-    <!-- COLUNA CENTRAL: CAIXA DE SERVIÇOS E PREÇOS -->
-    <section class="bloco-servicos painel-escuro painel-servicos">
-      <h3 class="titulo-painel">✂️ Serviços e Preços</h3>
-      <ul class="lista-servicos">
-        <li>
-          <span>Corte Clássico</span>
-          <span class="preco">R$ 40,00</span>
-        </li>
-        <li>
-          <span>Corte Degradê</span>
-          <span class="preco">R$ 45,00</span>
-        </li>
-        <li>
-          <span>Barba Alinhada</span>
-          <span class="preco">R$ 35,00</span>
-        </li>
-        <li>
-          <span>Corte + Barba</span>
-          <span class="preco">R$ 70,00</span>
-        </li>
-        <li>
-          <span>Acabamento na Navalha</span>
-          <span class="preco">R$ 20,00</span>
-        </li>
-        <li>
-          <span>Luzes</span>
-          <span class="preco">R$ 80,00</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- COLUNA DIREITA: HORÁRIO DE ATENDIMENTO -->
-    <div class="bloco-horario">
-      <div class="painel-escuro" style="text-align: center;">
-        <h3 class="titulo-painel">★ Horário de Atendimento</h3>
-        <p style="color: #bbb; font-size: 0.9rem; margin-bottom: 6px;">Segunda a Sábado:</p>
-        <p style="color: #fff; font-size: 1.15rem; font-weight: bold; margin-top: 0; margin-bottom: 16px;">09:00 - 21:00</p>
-        <p style="color: #999; font-size: 0.85rem; margin: 0; line-height: 1.4;">Venha dar um novo visual ao seu estilo com os melhores profissionais.</p>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- MODAL GALERIA (APENAS IMAGENS SALVAS NO BANCO, ROLAGEM ATÉ A ÚLTIMA) -->
-  <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
-    <div class="caixa-galeria-rolagem" onclick="event.stopPropagation()">
-      <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos</h3>
-      <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 16px;">Role para baixo para ver todas as fotos • Clique para ampliar</p>
-
-      <div id="grade-galeria-completa" class="grade-galeria-infinita">
-        <p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>
-      </div>
-
-      <div style="display: flex; justify-content: center; flex-shrink: 0;">
-        <button type="button" onclick="fecharGaleria()" class="btn-fechar-modal">Fechar</button>
-      </div>
+    <div class="logo-box">
+     <div class="logo-brilho-entrada">
+  <img src="img/uploads/logo_imperio.png" class="banner-logo" alt="Império Variedades">
+</div>
     </div>
   </div>
+</section>
 
-  <!-- MODAL IMAGEM AMPLIADA -->
-  <div id="modal-imagem-ampliada" class="modal-overlay" onclick="fecharImagemAmpliada()">
-    <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 20px; border-radius: 10px; max-width: 650px; width: 95%; text-align: center; box-sizing: border-box;">
-      <h3 id="titulo-imagem-ampliada" style="color: #f39c12; margin-top: 0; margin-bottom: 14px;"></h3>
-      <img id="foto-ampliada-src" src="" alt="" style="max-width: 100%; max-height: 65vh; border-radius: 6px; display: block; margin: 0 auto 18px auto;">
-      <button type="button" onclick="fecharImagemAmpliada()" class="btn-fechar-modal">Fechar Foto</button>
-    </div>
+<section class="container-fluid my-4 px-2 px-md-4">
+  <h2 id="titulo-vitrine" class="gold mb-4 text-center">Produtos em Destaque</h2>
+  <div id="grade-produtos" class="row g-2 g-md-4">
+    <div class="col-12 text-center text-secondary py-4">Carregando produtos...</div>
   </div>
+  <nav aria-label="Navegação de páginas" class="my-4">
+    <ul id="paginacao-produtos" class="pagination justify-content-center flex-wrap gap-1"></ul>
+  </nav>
+</section>
 
-  <script src="script.js"></script>
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-app.js"></script>
   <script>
-    function renderizarGaleriaAdmin(fotosAdmin) {
-      const container = document.getElementById("grade-galeria-completa");
-      if (!container) return;
+let todosProdutos = [];
+let produtosFiltrados = [];
 
-      if (!fotosAdmin || fotosAdmin.length === 0) {
-        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Nenhuma imagem adicionada ainda.</p>';
-        return;
-      }
+const COLUNAS_POR_LINHA = 6;
+const LINHAS_POR_PAGINA = 10;
+const ITENS_POR_PAGINA = COLUNAS_POR_LINHA * LINHAS_POR_PAGINA; // 60 produtos (10 linhas de 6)
+const MINIMO_VITRINE_INICIAL = 12; // Preenche 2 linhas com a logo caso haja poucos itens na página 1
 
-      container.innerHTML = fotosAdmin.map((item) => {
-        const tituloSeguro = (item.titulo || "").replace(/'/g, "\\'");
-        return `
-          <div role="button" tabindex="0" class="card-foto-galeria" onclick="ampliarImagem('${item.imagem_url}', '${tituloSeguro}')">
-            <img src="${item.imagem_url}" alt="${item.titulo}">
-            <span class="legenda-foto-galeria">${item.titulo}</span>
-          </div>
-        `;
-      }).join("");
+function criarCardProduto(prod) {
+  return `
+    <div class="col-4 col-md-4 col-lg-2 mb-3 mb-md-4">
+      <div class="produto-card text-center p-1 p-md-2 border rounded h-100 d-flex flex-column justify-content-between">
+        <div>
+          <a href="produto.html?id=${prod.id}" class="text-decoration-none">
+            <img src="${resolverImagem(prod.imagem)}" alt="${prod.nome || ''}" class="img-fluid mb-1 mb-md-2 w-100" style="height: 110px; object-fit: cover;" onerror="this.src='img/uploads/logo_imperio.png'">
+            <h5 class="mt-1 text-white" style="font-size: 0.78rem; line-height: 1.15;">${prod.nome || ''}</h5>
+          </a>
+        </div>
+        <div>
+          <div class="preco text-warning fw-bold mb-1 mb-md-2" style="font-size: 0.8rem;">${formatarMoeda(prod.preco)}</div>
+          <a href="produto.html?id=${prod.id}" class="btn btn-warning btn-sm w-100 fw-bold" style="font-size: 0.72rem; padding: 4px 6px;">COMPRAR</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function criarCardPlaceholder() {
+  return `
+    <div class="col-4 col-md-4 col-lg-2 mb-3 mb-md-4">
+      <div class="produto-card text-center p-1 p-md-2 border rounded h-100 d-flex flex-column justify-content-between">
+        <div>
+          <img src="img/uploads/logo_imperio.png" alt="Império Variedades" class="img-fluid mb-1 mb-md-2 w-100" style="height: 110px; object-fit: contain;">
+          <h5 class="mt-1 text-white-50" style="font-size: 0.78rem; line-height: 1.15;">Em breve</h5>
+        </div>
+        <div>
+          <div class="preco text-warning fw-bold mb-1 mb-md-2" style="font-size: 0.8rem;">&nbsp;</div>
+          <span class="btn btn-outline-warning btn-sm w-100 fw-bold disabled" style="font-size: 0.72rem; padding: 4px 6px;">NOVIDADE</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function mudarPagina(novaPagina) {
+  renderizarPagina(novaPagina);
+  const vitrine = document.getElementById("titulo-vitrine");
+  if (vitrine) vitrine.scrollIntoView({ behavior: "smooth" });
+}
+
+function renderizarPagina(pagina) {
+  const grade = document.getElementById("grade-produtos");
+  const pagEl = document.getElementById("paginacao-produtos");
+
+  const totalPaginas = Math.max(1, Math.ceil(produtosFiltrados.length / ITENS_POR_PAGINA));
+  const p = Math.min(Math.max(1, pagina), totalPaginas);
+  const fatia = produtosFiltrados.slice((p - 1) * ITENS_POR_PAGINA, p * ITENS_POR_PAGINA);
+
+  let htmlCards = fatia.map(criarCardProduto).join("");
+
+  // Na primeira página, completa até 12 espaços (2 linhas de 6) se houver menos de 12 produtos
+  if (p === 1 && fatia.length < MINIMO_VITRINE_INICIAL) {
+    const faltando = MINIMO_VITRINE_INICIAL - fatia.length;
+    for (let i = 0; i < faltando; i++) {
+      htmlCards += criarCardPlaceholder();
+    }
+  }
+
+  grade.innerHTML = htmlCards;
+
+  // Paginação infinita: gera 1, 2, 3... automaticamente conforme o total de produtos
+  if (totalPaginas > 1) {
+    let htmlPag = `
+      <li class="page-item ${p === 1 ? 'disabled' : ''}">
+        <a class="page-link bg-dark text-warning border-warning" href="#" onclick="event.preventDefault(); mudarPagina(${p - 1})">&laquo;</a>
+      </li>
+    `;
+
+    for (let i = 1; i <= totalPaginas; i++) {
+      const ativo = i === p ? "bg-warning text-dark fw-bold border-warning" : "bg-dark text-warning border-warning";
+      htmlPag += `
+        <li class="page-item ${i === p ? 'active' : ''}">
+          <a class="page-link ${ativo}" href="#" onclick="event.preventDefault(); mudarPagina(${i})">${i}</a>
+        </li>
+      `;
     }
 
-    async function abrirGaleria() {
-      const modal = document.getElementById("modal-galeria");
-      const container = document.getElementById("grade-galeria-completa");
-      if (modal) modal.style.display = "flex";
-      if (container) {
-        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>';
-      }
+    htmlPag += `
+      <li class="page-item ${p === totalPaginas ? 'disabled' : ''}">
+        <a class="page-link bg-dark text-warning border-warning" href="#" onclick="event.preventDefault(); mudarPagina(${p + 1})">&raquo;</a>
+      </li>
+    `;
 
-      const db = typeof getSupabase === "function" ? getSupabase() : null;
-      if (!db) {
-        if (container) {
-          container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Erro de ligação.</p>';
-        }
-        return;
-      }
+    pagEl.innerHTML = htmlPag;
+  } else {
+    pagEl.innerHTML = "";
+  }
+}
 
-      const { data, error } = await db
-        .from("galeria_trabalhos")
-        .select("*")
-        .order("id", { ascending: false });
+async function iniciarVitrine() {
+  const params = new URLSearchParams(window.location.search);
+  const termo = (params.get("q") || "").trim().toLowerCase();
+  if (termo) {
+    const inp = document.getElementById("input-busca-topo");
+    if (inp) inp.value = params.get("q");
+    document.getElementById("titulo-vitrine").textContent = `Resultados para "${params.get("q")}"`;
+  }
 
-      if (error) {
-        if (container) {
-          container.innerHTML = '<p style="color: #c0392b; grid-column: 1 / -1;">Erro ao carregar imagens.</p>';
-        }
-        return;
-      }
+  let todos = [];
+  let inicio = 0;
+  const lote = 1000;
+  while (true) {
+    const { data, error } = await db
+      .from("produtos")
+      .select("*")
+      .eq("status", "ativo")
+      .order("id", { ascending: false })
+      .range(inicio, inicio + lote - 1);
 
-      renderizarGaleriaAdmin(data || []);
+    if (error) {
+      document.getElementById("grade-produtos").innerHTML = `<div class="col-12 text-center text-danger py-4">Erro ao carregar produtos: ${error.message}</div>`;
+      return;
     }
 
-    function fecharGaleria() {
-      const modal = document.getElementById("modal-galeria");
-      if (modal) modal.style.display = "none";
-    }
+    if (!data || data.length === 0) break;
+    todos = todos.concat(data);
+    if (data.length < lote) break;
+    inicio += lote;
+  }
 
-    function ampliarImagem(src, titulo) {
-      const modal = document.getElementById("modal-imagem-ampliada");
-      const img = document.getElementById("foto-ampliada-src");
-      const tituloEl = document.getElementById("titulo-imagem-ampliada");
-      if (img) img.src = src;
-      if (tituloEl) tituloEl.textContent = titulo;
-      if (modal) modal.style.display = "flex";
-    }
+  todosProdutos = todos;
+  produtosFiltrados = termo
+    ? todosProdutos.filter(p => (p.nome || "").toLowerCase().includes(termo) || (p.descricao || "").toLowerCase().includes(termo))
+    : todosProdutos;
 
-    function fecharImagemAmpliada() {
-      const modal = document.getElementById("modal-imagem-ampliada");
-      if (modal) modal.style.display = "none";
-    }
-  </script>
+  if (produtosFiltrados.length === 0 && termo) {
+    document.getElementById("grade-produtos").innerHTML = `<div class="col-12 text-center text-secondary py-4">Nenhum produto encontrado para "${params.get("q")}".</div>`;
+    return;
+  }
+
+  renderizarPagina(1);
+}
+
+document.addEventListener("DOMContentLoaded", iniciarVitrine);
+</script>
 </body>
 </html>
