@@ -193,8 +193,8 @@
       <div style="background: rgba(18, 18, 18, 0.88); border: 1px solid #2a2a2a; border-radius: 10px; padding: 25px;">
         <h3 style="color: #f39c12; font-size: 1.05rem; margin-top: 0; margin-bottom: 18px; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px; text-align: center;">🔗 Acompanhe-nos</h3>
         <div style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="https://instagram.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📸 Instagram</a>
-          <a href="https://facebook.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📘 Facebook</a>
+          <a href="https://www.instagram.com/variedadesimperio48/" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📸 Instagram</a>
+          <a href="https://www.facebook.com/ImperioVariiedadessyl" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">📘 Facebook</a>
           <a href="https://tiktok.com" target="_blank" style="background: #1a1a1a; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; border: 1px solid #333; display: block; text-align: center;">🎬 TikTok</a>
         </div>
       </div>
@@ -329,7 +329,13 @@
   <div id="modal-imagem-ampliada" class="modal-overlay" onclick="fecharImagemAmpliada()">
     <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 20px; border-radius: 10px; max-width: 650px; width: 95%; text-align: center; box-sizing: border-box;">
       <h3 id="titulo-imagem-ampliada" style="color: #f39c12; margin-top: 0; margin-bottom: 14px;"></h3>
-      <img id="foto-ampliada-src" src="" alt="" style="max-width: 100%; max-height: 65vh; border-radius: 6px; display: block; margin: 0 auto 18px auto;">
+      <img id="foto-ampliada-src" src="" alt="" style="max-width: 100%; max-height: 60vh; border-radius: 6px; display: block; margin: 0 auto 14px auto;">
+
+      <div id="acoes-compartilhar-item" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
+        <button type="button" onclick="compartilharItemAtual('facebook')" style="background: #1877f2; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: bold;">📘 Facebook</button>
+        <button type="button" onclick="compartilharItemAtual('instagram')" style="background: #c13584; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: bold;">📸 Instagram</button>
+        <button type="button" onclick="copiarLegendaItemAtual()" style="background: #222; color: #f39c12; border: 1px solid #f39c12; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: bold;">📋 Copiar legenda</button>
+      </div>
       <button type="button" onclick="fecharImagemAmpliada()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar Foto</button>
     </div>
   </div>
@@ -392,10 +398,27 @@
       if (modal) modal.style.display = "none";
     }
 
+    
+    let itemGaleriaAtual = null;
+    function compartilharItemAtual(rede) {
+      if (!itemGaleriaAtual) return;
+      if (typeof compartilharTrabalhoNaRede === "function") {
+        compartilharTrabalhoNaRede(rede, itemGaleriaAtual);
+      }
+    }
+    function copiarLegendaItemAtual() {
+      if (!itemGaleriaAtual) return;
+      const texto = typeof montarLegendaTrabalho === "function"
+        ? montarLegendaTrabalho(itemGaleriaAtual.titulo, itemGaleriaAtual.imagem_url)
+        : (itemGaleriaAtual.titulo + " " + itemGaleriaAtual.imagem_url);
+      if (navigator.clipboard) navigator.clipboard.writeText(texto).catch(() => {});
+    }
+    
     function ampliarImagem(src, titulo) {
       const modal = document.getElementById("modal-imagem-ampliada");
       const img = document.getElementById("foto-ampliada-src");
       const tituloEl = document.getElementById("titulo-imagem-ampliada");
+      itemGaleriaAtual = { imagem_url: src, titulo: titulo || "" };
       if (img) img.src = src;
       if (tituloEl) tituloEl.textContent = titulo;
       if (modal) modal.style.display = "flex";
