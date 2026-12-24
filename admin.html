@@ -462,6 +462,41 @@
     carregarTudoAdmin();
   }
 
+
+  async function adicionarMidiaAdmin() {
+    const db = getSupabase();
+    const msgEl = document.getElementById("msg-galeria");
+    if (!db) {
+      if (msgEl) msgEl.textContent = "Erro de conexão com o Supabase.";
+      return;
+    }
+    const titulo = (document.getElementById("admin-midia-titulo")?.value || "").trim() || "Trabalho";
+    const arquivo = document.getElementById("admin-midia-arquivo")?.files?.[0];
+    if (!arquivo) {
+      alert("Escolha uma foto ou vídeo.");
+      return;
+    }
+    if (msgEl) msgEl.textContent = "Enviando...";
+
+    const nomeArq = `trabalhos/${Date.now()}-${arquivo.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const up = await db.storage.from("galeria").upload(nomeArq, arquivo, { upsert: true });
+    if (up.error) {
+      if (msgEl) msgEl.textContent = "Erro no upload: " + up.error.message;
+      return;
+    }
+    const url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
+    const { error } = await db.from("galeria_trabalhos").insert([{ titulo, imagem_url: url }]);
+    if (error) {
+      if (msgEl) msgEl.textContent = "Erro ao salvar na galeria: " + error.message;
+      return;
+    }
+    localStorage.setItem("barba_galeria_atualizada", String(Date.now()));
+    document.getElementById("admin-midia-titulo").value = "";
+    document.getElementById("admin-midia-arquivo").value = "";
+    if (msgEl) msgEl.textContent = "Foto/vídeo adicionado com sucesso!";
+    carregarTudoAdmin();
+  }
+
   async function excluirFotoAdmin(id) {
     if (!confirm("Excluir esta imagem de Nossos Trabalhos?")) return;
     const db = getSupabase();
