@@ -242,12 +242,17 @@ async function realizarAgendamento(event) {
   }
 }
 
-// --- REDES SOCIAIS ATIVAS PARA TESTE ---
+// --- REDES SOCIAIS ATIVAS (FACEBOOK, INSTAGRAM, TIKTOK, TELEGRAM) ---
 const REDES_SOCIAIS_ATIVAS = {
   facebook: "https://www.facebook.com/ImperioVariiedadessyl",
   instagram: "https://www.instagram.com/variedadesimperio48/",
-  tiktok: "https://tiktok.com"
+  tiktok: "https://www.tiktok.com/upload",
+  telegram: "https://t.me/share/url"
 };
+
+function isDispositivoMovel() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+}
 
 function obterRedesSociais() {
   try {
@@ -263,6 +268,56 @@ function montarLegendaTrabalho(titulo, url, redes) {
   return `${titulo || "Novo trabalho"} — Barba Studio\n${url || ""}\nInstagram: ${r.instagram}\nFacebook: ${r.facebook}`.trim();
 }
 
+function mostrarAvisoCompartilhamento(mensagem) {
+  let toast = document.getElementById("toast-compartilhar-barba");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast-compartilhar-barba";
+    toast.style.cssText = [
+      "position:fixed",
+      "bottom:20px",
+      "left:50%",
+      "transform:translateX(-50%)",
+      "background:#181818",
+      "color:#f39c12",
+      "border:1px solid #f39c12",
+      "padding:10px 18px",
+      "border-radius:8px",
+      "z-index:9999",
+      "font-size:0.9rem",
+      "font-weight:bold",
+      "box-shadow:0 6px 20px rgba(0,0,0,0.6)",
+      "max-width:90vw",
+      "text-align:center"
+    ].join(";");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = mensagem;
+  toast.style.display = "block";
+  clearTimeout(window._toastBarbaTimer);
+  window._toastBarbaTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 4000);
+}
+
+function abrirUrlRede(rede, item, redes, legenda) {
+  if (rede === "facebook") {
+    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(item.imagem_url)}&quote=${encodeURIComponent(legenda)}`;
+    window.open(fbShare, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (rede === "telegram") {
+    const tgShare = `https://t.me/share/url?url=${encodeURIComponent(item.imagem_url)}&text=${encodeURIComponent(item.titulo || "Barba Studio")}`;
+    window.open(tgShare, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (rede === "instagram") {
+    window.open(redes.instagram || REDES_SOCIAIS_ATIVAS.instagram, "_blank", "noopener,noreferrer");
+    return;
+  }
+  window.open(redes.tiktok || REDES_SOCIAIS_ATIVAS.tiktok, "_blank", "noopener,noreferrer");
+}
+
 async function compartilharTrabalhoNaRede(rede, item) {
   if (!item || !item.imagem_url) return;
   const redes = obterRedesSociais();
@@ -272,13 +327,14 @@ async function compartilharTrabalhoNaRede(rede, item) {
     navigator.clipboard.writeText(legenda).catch(() => {});
   }
 
-  if (navigator.share) {
+  // No smartphone, tenta o compartilhamento nativo com arquivo quando suportado
+  if (isDispositivoMovel() && navigator.share) {
     try {
       const resp = await fetch(item.imagem_url);
       const blob = await resp.blob();
       const isVideo = item.tipo === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.imagem_url);
-      const ext = isVideo ? "mp4" : (blob.type.split("/")[1] || "png");
-      const arquivo = new File([blob], `barba-studio.${ext}`, { type: blob.type || (isVideo ? "video/mp4" : "image/png") });
+      const ext = isVideo ? "mp4" : (blob.type.split("/")[1] || "jpg");
+      const arquivo = new File([blob], `barba-studio.${ext}`, { type: blob.type || (isVideo ? "video/mp4" : "image/jpeg") });
       if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
         await navigator.share({
           title: item.titulo || "Barba Studio",
@@ -288,20 +344,13 @@ async function compartilharTrabalhoNaRede(rede, item) {
         return;
       }
     } catch (e) {
-      // Fallback para abertura direta da rede abaixo
+      // Se o usuário cancelar ou não suportar, abre a rede diretamente
     }
   }
 
-  if (rede === "facebook") {
-    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(item.imagem_url)}&quote=${encodeURIComponent(legenda)}`;
-    window.open(fbShare, "_blank", "noopener,noreferrer");
-    return;
-  }
-  if (rede === "instagram") {
-    window.open(redes.instagram, "_blank", "noopener,noreferrer");
-    return;
-  }
-  window.open(redes.tiktok || REDES_SOCIAIS_ATIVAS.tiktok, "_blank", "noopener,noreferrer");
+  // No computador (CPU) ou fallback: abre direto a rede escolhida sem abrir o menu do Windows
+  mostrarAvisoCompartilhamento("Legenda copiada! Abrindo " + rede.toUpperCase() + "...");
+  abrirUrlRede(rede, item, redes, legenda);
 }
 
 function atualizarLinksRedesDom() {
