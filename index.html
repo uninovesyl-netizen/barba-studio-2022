@@ -473,11 +473,11 @@
       const logado = typeof usuarioEstaLogadoParaRedes === "function" && usuarioEstaLogadoParaRedes();
       const statusEl = document.getElementById("status-redes-logado");
       if (statusEl) {
-        statusEl.textContent = logado ? "🔓 Logado: redes liberadas" : "🔒 Faça login para usar as redes";
-        statusEl.style.color = logado ? "#27ae60" : "#f39c12";
+        statusEl.textContent = "🌐 Redes liberadas • Postagem: Admin e Barbeiro";
+        statusEl.style.color = "#27ae60";
       }
       document.querySelectorAll('#acoes-compartilhar-item button[onclick^="compartilharItemAtual"]').forEach((btn) => {
-        btn.style.opacity = logado ? "1" : "0.55";
+        btn.style.opacity = "1";
       });
     }
     document.addEventListener("DOMContentLoaded", () => {
@@ -585,8 +585,7 @@
         return;
       }
       const url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
-      const { error } = localStorage.setItem("barba_galeria_atualizada", String(Date.now()));
-      await db.from("galeria_trabalhos").insert([{ titulo: `${tituloBase} (${barb.nome})`, imagem_url: url }]);
+      const { error } = await db.from("galeria_trabalhos").insert([{ titulo: `${tituloBase} (${barb.nome})`, imagem_url: url }]);
       if (error) {
         document.getElementById("msg-upload-barb-index").textContent = "Erro ao salvar: " + error.message;
         return;
