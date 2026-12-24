@@ -1,335 +1,152 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barba Studio - Área do Barbeiro</title>
+  <title>Barba Studio — Portal do Barbeiro</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:#121212; color:#f5f5f5; font-family:system-ui,sans-serif; padding:20px; }
+    .wrap { max-width:1050px; margin:0 auto; }
+    .box { background:#181818; border:1px solid #2e2e2e; border-radius:10px; padding:20px; margin-bottom:18px; }
+    .btn { border:none; border-radius:6px; padding:9px 14px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn-gold { background:#f39c12; color:#121212; }
+    .btn-green { background:#27ae60; color:#fff; }
+    .btn-dark { background:#262626; color:#fff; border:1px solid #444; }
+    input, select { background:#111; color:#fff; border:1px solid #444; border-radius:6px; padding:9px 11px; }
+    .grid-fotos { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+    .foto-card { background:#121212; border:1px solid #333; border-radius:8px; overflow:hidden; }
+    .foto-card img { width:100%; height:150px; object-fit:cover; display:block; }
+    .foto-card .p { padding:8px; font-size:0.85rem; }
+  </style>
 </head>
 <body>
-
-  <!-- TELA DE ACESSO DO BARBEIRO -->
-  <div id="card-login-barbeiro" class="card" style="margin: 70px auto; max-width: 420px; text-align: center;">
-    <h2 style="color:#f39c12; font-size:1.4rem;">✂️ ÁREA DO BARBEIRO</h2>
-    <p id="subtitulo-login-barbeiro" style="color:#aaa; font-size:0.85rem; margin-bottom:20px;">
-      Digite seu nome cadastrado pelo admin. Se for seu primeiro acesso, você criará sua senha na hora.
-    </p>
-
-    <form onsubmit="entrarBarbeiro(event)">
-      <div class="form-group" style="text-align:left;">
-        <label for="barbeiro-nome-input">Seu Nome</label>
-        <input type="text" id="barbeiro-nome-input" placeholder="Ex: RICARDO" oninput="verificarPrimeiroAcesso()" required>
-      </div>
-
-      <div id="bloco-criar-senha" class="hidden" style="text-align:left; background:#151515; border:1px solid #27ae60; padding:12px; border-radius:6px; margin-bottom:15px;">
-        <span style="display:block; color:#2ecc71; font-size:0.8rem; font-weight:bold; margin-bottom:8px;">
-          ✨ Primeiro acesso detectado! Crie sua senha:
-        </span>
-        <div class="form-group" style="margin-bottom:10px;">
-          <label for="barbeiro-nova-senha">Nova Senha</label>
-          <input type="password" id="barbeiro-nova-senha" placeholder="Crie sua senha">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label for="barbeiro-confirmar-senha">Confirmar Senha</label>
-          <input type="password" id="barbeiro-confirmar-senha" placeholder="Repita a senha">
-        </div>
-      </div>
-
-      <div id="bloco-senha-existente" class="form-group" style="text-align:left;">
-        <label for="barbeiro-senha-input">Sua Senha</label>
-        <input type="password" id="barbeiro-senha-input" placeholder="Digite sua senha">
-      </div>
-
-      <button type="submit" id="btn-entrar-barbeiro" class="btn-primary" style="background:#f39c12; color:#121212;">Entrar</button>
-    </form>
-
-    <a href="index.html" class="link-voltar" style="margin-top:15px; display:block;">← Voltar ao Início</a>
-  </div>
-
-  <!-- PAINEL DO BARBEIRO (IMAGENS) -->
-  <div id="conteudo-barbeiro" class="hidden" style="width: 100%; max-width: 720px; margin: 20px auto;">
-    <header style="width:100%; max-width:100%;">
-      <h1>BARBA STUDIO <span id="nome-barbeiro-logado" style="font-size:0.85rem; color:#f39c12;"></span></h1>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <button type="button" class="btn-admin" style="background:#333; color:#fff; border:none; cursor:pointer;" onclick="sairBarbeiro()">Sair</button>
-        <a href="index.html" class="btn-admin">← Início</a>
-      </div>
-    </header>
-
-    <div class="card" style="max-width:100%; margin:20px 0;">
-      <h2>🖼️ GALERIA DE IMAGENS (NOSSOS TRABALHOS)</h2>
-      <p style="color:#aaa; font-size:0.85rem; margin-top:4px;">As fotos adicionadas ou excluídas aqui vão para o mesmo local do Admin.</p>
-
-      <form onsubmit="adicionarImagemBarbeiro(event)" style="margin-top:14px;">
-        <div class="form-group">
-          <label for="titulo-imagem-barbeiro">Título / legenda da foto</label>
-          <input type="text" id="titulo-imagem-barbeiro" placeholder="Ex: Corte Degradê Navalhado" required>
-        </div>
-        <div class="form-group">
-          <label for="arquivo-imagem-barbeiro">Escolher imagem</label>
-          <input type="file" id="arquivo-imagem-barbeiro" accept="image/*" required style="width:100%; padding:8px; background:#111; color:#ccc; border:1px solid #333; border-radius:4px; box-sizing:border-box;">
-        </div>
-        <button type="submit" id="btn-enviar-imagem-barbeiro" class="btn-primary" style="background:#f39c12; color:#121212;">+ Adicionar Imagem</button>
-      </form>
-
-      <div style="margin-top:18px;">
-        <label style="display:block; font-size:0.85rem; color:#ccc; margin-bottom:6px;">Imagens publicadas:</label>
-        <div id="lista-imagens-barbeiro" style="max-height: 280px; overflow-y: auto; background:#111; border:1px solid #333; border-radius:5px; padding:8px;">
-          <div style="color:#888; font-size:0.85rem;">A carregar imagens...</div>
-        </div>
-      </div>
+<div class="wrap">
+  <div class="box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <h1 style="margin:0;color:#f39c12;font-size:1.3rem;">💈 Portal do Barbeiro</h1>
+    <div>
+      <a href="index.html" class="btn btn-dark">← Site Clientes</a>
+      <a href="admin.html" class="btn btn-gold">Admin</a>
     </div>
   </div>
 
-  <script>
-    const SUPABASE_URL = "https://gznfarhlbshfsfxuvneh.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_geLKrUCeTvv5zlvmKefVBw_NxEaYyQL";
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <div id="login-barbeiro" class="box" style="max-width:460px;margin:20px auto;">
+    <h2 style="margin-top:0;color:#f39c12;">Entrar como Barbeiro Cadastrado</h2>
+    <p style="color:#bbb;font-size:0.9rem;">Apenas barbeiros cadastrados pelo Admin podem adicionar imagens.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <select id="select-barbeiro-login"><option value="">Carregando barbeiros...</option></select>
+      <input type="password" id="pin-barbeiro-login" placeholder="PIN (se cadastrado pelo Admin)">
+      <button class="btn btn-green" onclick="entrarBarbeiro()">Entrar</button>
+    </div>
+    <div id="msg-login-barbeiro" style="color:#f39c12;margin-top:10px;"></div>
+  </div>
 
-    let barbeiroAtual = null;
-    let registroEncontrado = null;
-    let timerBusca = null;
+  <div id="area-barbeiro" style="display:none;">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><strong>Barbeiro:</strong> <span id="nome-barbeiro-logado" style="color:#f39c12;"></span></div>
+        <button class="btn btn-dark" onclick="sairBarbeiro()">Sair</button>
+      </div>
+      <hr style="border-color:#2a2a2a;margin:14px 0;">
+      <h3 style="margin-top:0;color:#f39c12;">Adicionar Imagem à Galeria</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <input type="text" id="barb-foto-titulo" placeholder="Título do corte">
+        <input type="file" id="barb-foto-arquivo" accept="image/*">
+        <input type="url" id="barb-foto-url" placeholder="Ou URL direta da imagem" style="min-width:240px;">
+        <button class="btn btn-green" onclick="adicionarFotoBarbeiro()">+ Adicionar Imagem</button>
+      </div>
+      <div id="msg-barb-foto" style="color:#f39c12;margin-top:10px;"></div>
+    </div>
 
-    function verificarPrimeiroAcesso() {
-      clearTimeout(timerBusca);
-      const nomeDigitado = document.getElementById("barbeiro-nome-input").value.trim();
-      const blocoCriar = document.getElementById("bloco-criar-senha");
-      const blocoExistente = document.getElementById("bloco-senha-existente");
-      const btn = document.getElementById("btn-entrar-barbeiro");
+    <div class="box">
+      <h3 style="margin-top:0;color:#f39c12;">Visualizar Imagens da Galeria</h3>
+      <div id="grade-barb-fotos" class="grid-fotos"></div>
+    </div>
+  </div>
+</div>
 
-      registroEncontrado = null;
-      if (!nomeDigitado) {
-        blocoCriar.classList.add("hidden");
-        blocoExistente.classList.remove("hidden");
-        btn.textContent = "Entrar";
+<script src="script.js"></script>
+<script>
+  let barbeiroAtual = null;
+
+  async function carregarListaBarbeiros() {
+    const db = getSupabase();
+    if (!db) return setTimeout(carregarListaBarbeiros, 400);
+    const { data } = await db.from("profissionais").select("*").order("nome", { ascending: true });
+    const sel = document.getElementById("select-barbeiro-login");
+    sel.innerHTML = '<option value="">Selecione seu nome</option>' + (data || []).map(b =>
+      `<option value="${b.id}" data-nome="${(b.nome || "").replace(/"/g, "&quot;")}" data-pin="${b.pin || b.senha || ""}">${b.nome}</option>`
+    ).join("");
+  }
+
+  function entrarBarbeiro() {
+    const sel = document.getElementById("select-barbeiro-login");
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt || !opt.value) return alert("Selecione um barbeiro cadastrado pelo Admin.");
+    const pinDigitado = (document.getElementById("pin-barbeiro-login").value || "").trim();
+    const pinSalvo = (opt.dataset.pin || "").trim();
+    if (pinSalvo && pinDigitado !== pinSalvo) {
+      document.getElementById("msg-login-barbeiro").textContent = "PIN incorreto.";
+      return;
+    }
+    barbeiroAtual = { id: opt.value, nome: opt.dataset.nome };
+    sessionStorage.setItem("barba_barbeiro_auth", JSON.stringify(barbeiroAtual));
+    document.getElementById("login-barbeiro").style.display = "none";
+    document.getElementById("area-barbeiro").style.display = "block";
+    document.getElementById("nome-barbeiro-logado").textContent = barbeiroAtual.nome;
+    carregarFotosBarbeiro();
+  }
+
+  function sairBarbeiro() {
+    barbeiroAtual = null;
+    sessionStorage.removeItem("barba_barbeiro_auth");
+    location.reload();
+  }
+
+  async function carregarFotosBarbeiro() {
+    const db = getSupabase();
+    const { data } = await db.from("galeria_trabalhos").select("*").order("id", { ascending: false });
+    document.getElementById("grade-barb-fotos").innerHTML = (data || []).map(item => `
+      <div class="foto-card">
+        <img src="${item.imagem_url}" alt="${item.titulo || ""}">
+        <div class="p"><strong>${item.titulo || "Sem título"}</strong></div>
+      </div>
+    `).join("") || '<p style="color:#aaa;">Nenhuma imagem ainda.</p>';
+  }
+
+  async function adicionarFotoBarbeiro() {
+    if (!barbeiroAtual) return;
+    const db = getSupabase();
+    const titulo = (document.getElementById("barb-foto-titulo").value.trim() || "Trabalho") + ` (${barbeiroAtual.nome})`;
+    const arquivo = document.getElementById("barb-foto-arquivo").files[0];
+    let url = document.getElementById("barb-foto-url").value.trim();
+
+    if (arquivo) {
+      const nomeArq = `trabalhos/${Date.now()}-${arquivo.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+      const up = await db.storage.from("galeria").upload(nomeArq, arquivo, { upsert: true });
+      if (up.error) {
+        document.getElementById("msg-barb-foto").textContent = "Erro no upload: " + up.error.message;
         return;
       }
-
-      timerBusca = setTimeout(async () => {
-        const { data } = await _supabase
-          .from("profissionais")
-          .select("id, nome, senha")
-          .ilike("nome", nomeDigitado)
-          .limit(1)
-          .maybeSingle();
-
-        registroEncontrado = data || null;
-        if (data && !data.senha) {
-          blocoCriar.classList.remove("hidden");
-          blocoExistente.classList.add("hidden");
-          btn.textContent = "Salvar Senha e Entrar";
-        } else {
-          blocoCriar.classList.add("hidden");
-          blocoExistente.classList.remove("hidden");
-          btn.textContent = "Entrar";
-        }
-      }, 250);
+      url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
     }
 
-    async function entrarBarbeiro(event) {
-      event.preventDefault();
-      const nomeDigitado = document.getElementById("barbeiro-nome-input").value.trim();
-      if (!nomeDigitado) return alert("Digite seu nome.");
-
-      const { data: barbeiro, error } = await _supabase
-        .from("profissionais")
-        .select("id, nome, senha")
-        .ilike("nome", nomeDigitado)
-        .limit(1)
-        .maybeSingle();
-
-      if (error) {
-        return alert("Erro ao consultar barbeiro: " + error.message);
-      }
-
-      if (!barbeiro) {
-        return alert("Nome não encontrado. Peça ao Administrador para cadastrar você primeiro.");
-      }
-
-      // Primeiro acesso: barbeiro ainda não tem senha definida
-      if (!barbeiro.senha) {
-        const novaSenha = document.getElementById("barbeiro-nova-senha").value.trim();
-        const confirmarSenha = document.getElementById("barbeiro-confirmar-senha").value.trim();
-
-        if (!novaSenha || novaSenha.length < 3) {
-          return alert("Crie uma senha com pelo menos 3 caracteres.");
-        }
-        if (novaSenha !== confirmarSenha) {
-          return alert("As senhas não coincidem.");
-        }
-
-        const { error: updateError } = await _supabase
-          .from("profissionais")
-          .update({ senha: novaSenha })
-          .eq("id", barbeiro.id);
-
-        if (updateError) {
-          return alert("Erro ao salvar sua senha: " + updateError.message);
-        }
-
-        alert("Senha criada com sucesso! Bem-vindo, " + barbeiro.nome + ".");
-        abrirPainelBarbeiro({ id: barbeiro.id, nome: barbeiro.nome });
-        return;
-      }
-
-      // Acessos seguintes: valida a senha já criada
-      const senhaDigitada = document.getElementById("barbeiro-senha-input").value.trim();
-      if (!senhaDigitada || senhaDigitada !== barbeiro.senha) {
-        return alert("Nome ou senha incorretos.");
-      }
-
-      abrirPainelBarbeiro({ id: barbeiro.id, nome: barbeiro.nome });
+    if (!url) return alert("Selecione uma foto ou informe uma URL.");
+    const { error } = await db.from("galeria_trabalhos").insert([{ titulo, imagem_url: url }]);
+    if (error) {
+      document.getElementById("msg-barb-foto").textContent = "Erro ao salvar: " + error.message;
+      return;
     }
+    document.getElementById("barb-foto-titulo").value = "";
+    document.getElementById("barb-foto-arquivo").value = "";
+    document.getElementById("barb-foto-url").value = "";
+    document.getElementById("msg-barb-foto").textContent = "Imagem adicionada com sucesso!";
+    carregarFotosBarbeiro();
+  }
 
-    function abrirPainelBarbeiro(dados) {
-      barbeiroAtual = dados;
-      sessionStorage.setItem("barbeiro_logado_barba_studio", JSON.stringify(dados));
-      document.getElementById("card-login-barbeiro").classList.add("hidden");
-      document.getElementById("conteudo-barbeiro").classList.remove("hidden");
-      document.getElementById("nome-barbeiro-logado").textContent = `- BARBEIRO: ${dados.nome.toUpperCase()}`;
-      carregarImagensBarbeiro();
-    }
-
-    function sairBarbeiro() {
-      sessionStorage.removeItem("barbeiro_logado_barba_studio");
-      barbeiroAtual = null;
-      document.getElementById("conteudo-barbeiro").classList.add("hidden");
-      document.getElementById("card-login-barbeiro").classList.remove("hidden");
-      document.getElementById("barbeiro-senha-input").value = "";
-      document.getElementById("barbeiro-nova-senha").value = "";
-      document.getElementById("barbeiro-confirmar-senha").value = "";
-    }
-
-    async function adicionarImagemBarbeiro(event) {
-      event.preventDefault();
-      const tituloInput = document.getElementById("titulo-imagem-barbeiro");
-      const arquivoInput = document.getElementById("arquivo-imagem-barbeiro");
-      const btn = document.getElementById("btn-enviar-imagem-barbeiro");
-
-      const titulo = tituloInput ? tituloInput.value.trim() : "";
-      const arquivo = arquivoInput && arquivoInput.files ? arquivoInput.files[0] : null;
-
-      if (!titulo || !arquivo) {
-        return alert("Preencha o título e selecione uma imagem.");
-      }
-
-      try {
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = "A enviar...";
-        }
-
-        const ext = (arquivo.name.split(".").pop() || "png").toLowerCase();
-        const nomeArquivo = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-        const { error: uploadError } = await _supabase.storage
-          .from("galeria")
-          .upload(nomeArquivo, arquivo, { contentType: arquivo.type || "image/png" });
-
-        if (uploadError) throw uploadError;
-
-        const { data: urlData } = _supabase.storage
-          .from("galeria")
-          .getPublicUrl(nomeArquivo);
-
-        const imagemUrl = urlData?.publicUrl;
-        if (!imagemUrl) throw new Error("Não foi possível obter a URL pública da imagem.");
-
-        const { error: insertError } = await _supabase
-          .from("galeria_trabalhos")
-          .insert([{ titulo, imagem_url: imagemUrl }]);
-
-        if (insertError) throw insertError;
-
-        alert("Imagem adicionada à galeria!");
-        tituloInput.value = "";
-        arquivoInput.value = "";
-        await carregarImagensBarbeiro();
-      } catch (err) {
-        alert("Erro ao adicionar imagem: " + (err.message || "Falha ao enviar."));
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "+ Adicionar Imagem";
-        }
-      }
-    }
-
-    async function carregarImagensBarbeiro() {
-      const container = document.getElementById("lista-imagens-barbeiro");
-      if (!container) return;
-
-      const { data, error } = await _supabase
-        .from("galeria_trabalhos")
-        .select("*")
-        .order("id", { ascending: false });
-
-      if (error) {
-        container.innerHTML = '<div style="color:#c0392b; font-size:0.85rem;">Erro ao carregar imagens.</div>';
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        container.innerHTML = '<div style="color:#888; font-size:0.85rem;">Nenhuma imagem adicionada ainda.</div>';
-        return;
-      }
-
-      container.innerHTML = "";
-      data.forEach((img) => {
-        const linha = document.createElement("div");
-        linha.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px; border-bottom:1px solid #222;";
-
-        const esquerda = document.createElement("div");
-        esquerda.style.cssText = "display:flex; align-items:center; gap:8px; min-width:0;";
-
-        const thumb = document.createElement("img");
-        thumb.src = img.imagem_url;
-        thumb.alt = img.titulo;
-        thumb.style.cssText = "width:42px; height:42px; object-fit:cover; border-radius:4px; flex-shrink:0;";
-
-        const nome = document.createElement("span");
-        nome.textContent = img.titulo;
-        nome.style.cssText = "font-size:0.85rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
-
-        esquerda.appendChild(thumb);
-        esquerda.appendChild(nome);
-
-        const btnExcluir = document.createElement("button");
-        btnExcluir.type = "button";
-        btnExcluir.textContent = "Excluir";
-        btnExcluir.style.cssText = "background:#c0392b; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem; flex-shrink:0;";
-        btnExcluir.onclick = () => excluirImagemBarbeiro(img.id);
-
-        linha.appendChild(esquerda);
-        linha.appendChild(btnExcluir);
-        container.appendChild(linha);
-      });
-    }
-
-    async function excluirImagemBarbeiro(id) {
-      if (!confirm("Deseja remover esta imagem da galeria?")) return;
-      const { error } = await _supabase.from("galeria_trabalhos").delete().eq("id", id);
-      if (error) {
-        alert("Erro ao remover imagem: " + error.message);
-      } else {
-        await carregarImagensBarbeiro();
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const salvo = sessionStorage.getItem("barbeiro_logado_barba_studio");
-      if (salvo) {
-        try {
-          const dados = JSON.parse(salvo);
-          if (dados && dados.id && dados.nome) {
-            abrirPainelBarbeiro(dados);
-          }
-        } catch (e) {
-          sessionStorage.removeItem("barbeiro_logado_barba_studio");
-        }
-      }
-    });
-  </script>
+  document.addEventListener("DOMContentLoaded", carregarListaBarbeiros);
+</script>
 </body>
 </html>
