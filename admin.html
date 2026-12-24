@@ -246,7 +246,13 @@
     <div id="secao-trabalhos" class="card-box">
       <div class="toolbar-card">
         <h2 style="margin:0;">📸 NOSSOS TRABALHOS</h2>
-        <small style="color:#bbb;">Barbeiros cadastrados enviam novas fotos após o 1º login; aqui o Admin visualiza e pode excluir.</small>
+        <small style="color:#bbb;">Adicione fotos ou vídeos (arquivo ou URL) e faça a moderação da galeria.</small>
+      </div>
+      <div class="toolbar-group" style="margin-bottom:14px;">
+        <input type="text" id="admin-midia-titulo" placeholder="Título (ex: Degradê, Vídeo Fade)">
+        <input type="file" id="admin-midia-arquivo" accept="image/*,video/*" style="width:auto;max-width:240px;margin-bottom:0;color:#ccc;">
+        <input type="url" id="admin-midia-url" placeholder="Ou URL direta de imagem/vídeo" style="min-width:230px;">
+        <button class="btn btn-green" onclick="adicionarMidiaAdmin()">+ Adicionar Foto/Vídeo</button>
       </div>
       <div id="galeria-admin" class="galeria-grid">
         <p style="color:#aaa;">Carregando trabalhos...</p>
@@ -395,7 +401,9 @@
     }
     box.innerHTML = fotos.map(f => `
       <div class="foto-card">
-        <img src="${f.imagem_url}" alt="${f.titulo || "Trabalho"}">
+        ${/\.(mp4|webm|mov)(\?|$)/i.test(f.imagem_url || "")
+          ? `<video src="${f.imagem_url}" controls preload="metadata" style="width:100%;height:135px;object-fit:cover;display:block;background:#000;"></video>`
+          : `<img src="${f.imagem_url}" alt="${f.titulo || "Trabalho"}">`}
         <div class="foto-corpo">
           <div class="foto-titulo">${f.titulo || "Sem título"}</div>
           <button class="btn btn-red btn-sm btn-block" onclick="excluirFotoAdmin(${f.id})">Excluir</button>
