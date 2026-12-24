@@ -319,6 +319,7 @@ function abrirUrlRede(rede, item, redes, legenda) {
 }
 
 async function compartilharTrabalhoNaRede(rede, item) {
+  if (!exigirLoginParaRedes('compartilhar na rede')) return;
   if (!item || !item.imagem_url) return;
   const redes = obterRedesSociais();
   const legenda = montarLegendaTrabalho(item.titulo, item.imagem_url, redes);
@@ -360,4 +361,42 @@ function atualizarLinksRedesDom() {
   document.querySelectorAll('a[href*="tiktok.com"]').forEach((a) => { a.href = redes.tiktok; });
 }
 
-document.addEventListener("DOMContentLoaded", atualizarLinksRedesDom);
+
+// --- CONTROLE DE ACESSO ÀS REDES SOCIAIS (SOMENTE LOGADO) ---
+function usuarioEstaLogadoParaRedes() {
+  const temCliente = Boolean(clienteLogado && clienteLogado.id);
+  const temAdmin = sessionStorage.getItem("barba_admin_auth") === "1";
+  const temBarbeiro = sessionStorage.getItem("barba_barbeiro_auth") === "1";
+  return temCliente || temAdmin || temBarbeiro;
+}
+
+function exigirLoginParaRedes(acaoDescricao) {
+  if (usuarioEstaLogadoParaRedes()) return true;
+  const msg = "Entre na sua conta (cliente, barbeiro cadastrado ou Admin) para acessar ou compartilhar nas redes sociais.";
+  if (typeof mostrarAvisoCompartilhamento === "function") {
+    mostrarAvisoCompartilhamento(msg);
+  } else {
+    alert(msg);
+  }
+  const loginCard = document.getElementById("card-login");
+  if (loginCard && typeof mostrarTela === "function") {
+    mostrarTela("card-login");
+  }
+  return false;
+}
+
+function interceptarCliquesRedesSociais() {
+  document.querySelectorAll('a[href*="facebook.com"], a[href*="instagram.com"], a[href*="tiktok.com"], a[href*="t.me"]').forEach((a) => {
+    if (a.dataset.authGuarded === "1") return;
+    a.dataset.authGuarded = "1";
+    a.addEventListener("click", (ev) => {
+      if (!usuarioEstaLogadoParaRedes()) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        exigirLoginParaRedes("acessar as redes sociais");
+      }
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => { atualizarLinksRedesDom(); interceptarCliquesRedesSociais(); });
