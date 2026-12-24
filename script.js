@@ -1,443 +1,314 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+// --- CONFIGURAÇÃO NUVEM SUPABASE ---
+const SUPABASE_URL = "https://gznfarhlbshfsfxuvneh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_geLKrUCeTvv5zlvmKefVBw_NxEaYyQL";
 
-body {
-  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.84)), url('fundo.png') no-repeat center center fixed;
-  background-size: cover;
-  color: #e0e0e0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
-}
-
-.topo-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1300px;
-  margin: 0 auto;
-  gap: 16px;
-}
-
-.botoes-topo-esq {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex: 0 0 auto;
-}
-
-.cabecalho-logo {
-  text-align: center;
-  background: rgba(18, 18, 18, 0.88);
-  border: 1px solid #2a2a2a;
-  padding: 15px 30px;
-  border-radius: 10px;
-  width: 100%;
-  max-width: 450px;
-  backdrop-filter: blur(4px);
-}
-
-.espaco-topo-dir {
-  width: 170px;
-  flex: 0 0 auto;
-}
-
-/* Faixa central superior: Bem-vindo / Login / Agendamento */
-.faixa-boas-vindas {
-  width: 100%;
-  max-width: 1300px;
-  margin: 22px auto 10px auto;
-  display: flex;
-  justify-content: center;
-}
-
-.bloco-central {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.card-topo-centro {
-  margin-top: 0 !important;
-  max-width: 480px !important;
-}
-
-.acoes-boas-vindas {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* Grade inferior: 3 colunas alinhadas */
-.grid-principal {
-  display: grid;
-  grid-template-columns: 310px minmax(360px, 1fr) 310px;
-  gap: 28px;
-  align-items: stretch;
-  max-width: 1300px;
-  width: 100%;
-  margin: 18px auto 24px auto;
-}
-
-.bloco-lateral,
-.bloco-servicos,
-.bloco-horario {
-  width: 100%;
-}
-
-.painel-escuro {
-  background: rgba(18, 18, 18, 0.9);
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  padding: 24px;
-  backdrop-filter: blur(5px);
-}
-
-.painel-servicos {
-  border-color: rgba(243, 156, 18, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.titulo-painel {
-  color: #f39c12;
-  font-size: 1.08rem;
-  margin-top: 0;
-  margin-bottom: 16px;
-  border-bottom: 1px solid #2a2a2a;
-  padding-bottom: 8px;
-  text-align: center;
-}
-
-.lista-servicos {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.lista-servicos li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 6px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
-  font-size: 0.96rem;
-}
-
-.lista-servicos li:last-child {
-  border-bottom: none;
-}
-
-.lista-servicos .preco {
-  color: #f39c12;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.btn-galeria {
-  width: 100%;
-  background: rgba(18, 18, 18, 0.92);
-  border: 1px solid #f39c12;
-  color: #f39c12;
-  padding: 14px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: bold;
-  transition: all 0.2s;
-}
-
-.btn-galeria:hover {
-  background: #f39c12;
-  color: #121212;
-}
-
-.card {
-  background: rgba(22, 22, 22, 0.94);
-  border: 1px solid rgba(243, 156, 18, 0.45);
-  border-radius: 12px;
-  width: 100%;
-  max-width: 420px;
-  padding: 28px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
-  margin-top: 20px;
-  backdrop-filter: blur(5px);
-}
-
-.card h2 {
-  color: #f39c12;
-  text-align: center;
-  margin-bottom: 8px;
-  font-size: 1.5rem;
-}
-
-.card p {
-  text-align: center;
-  color: #b0b0b0;
-  font-size: 0.88rem;
-  margin-bottom: 20px;
-  line-height: 1.45;
-}
-
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 0.8rem;
-  color: #ccc;
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 12px;
-  background: rgba(30, 30, 30, 0.9);
-  border: 1px solid #444;
-  color: #fff;
-  border-radius: 6px;
-  font-size: 0.95rem;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #f39c12;
-  outline: none;
-  background: #222;
-}
-
-#data-agendamento {
-  color-scheme: dark;
-}
-
-#data-agendamento::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  filter: invert(72%) sepia(67%) saturate(1650%) hue-rotate(356deg) brightness(102%) contrast(98%);
-}
-
-.btn-primary {
-  flex: 1;
-  min-width: 120px;
-  padding: 12px;
-  background: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 0.95rem;
-  transition: background 0.2s;
-}
-
-.btn-primary:hover {
-  background: #219653;
-}
-
-.btn-secondary {
-  flex: 1;
-  min-width: 120px;
-  padding: 12px;
-  background: #f39c12;
-  color: #121212;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #e08e0b;
-}
-
-.link-voltar {
-  display: block;
-  width: 100%;
-  background: transparent;
-  border: none;
-  text-align: center;
-  margin-top: 15px;
-  color: #aaa;
-  text-decoration: none;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.link-voltar:hover {
-  color: #f39c12;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.btn-social {
-  background: #1a1a1a;
-  color: #fff;
-  padding: 12px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  border: 1px solid #333;
-  display: block;
-  text-align: center;
-  transition: all 0.2s;
-}
-
-.btn-social:hover {
-  background: #f39c12 !important;
-  color: #121212 !important;
-  border-color: #f39c12 !important;
-  transform: translateX(3px);
-}
-
-.btn-topo:hover {
-  background: #f39c12 !important;
-  color: #121212 !important;
-}
-
-/* Modais */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-#modal-galeria {
-  z-index: 999;
-}
-
-#modal-imagem-ampliada {
-  z-index: 1001;
-  flex-direction: column;
-}
-
-.caixa-galeria-rolagem {
-  background: #181818;
-  border: 1px solid #f39c12;
-  padding: 24px;
-  border-radius: 10px;
-  max-width: 920px;
-  width: 95%;
-  max-height: 88vh;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.grade-galeria-infinita {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  width: 100% !important;
-  overflow-y: auto !important;
-  padding-right: 4px !important;
-  margin-bottom: 20px !important;
-  flex: 1 1 auto !important;
-  min-height: 120px !important;
-  scrollbar-width: thin;
-  scrollbar-color: #f39c12 #121212;
-}
-
-.card-foto-galeria {
-  background: #222 !important;
-  width: 100% !important;
-  height: 135px !important;
-  border-radius: 6px !important;
-  overflow: hidden !important;
-  border: 1px solid #444 !important;
-  position: relative !important;
-  cursor: zoom-in !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.card-foto-galeria:hover {
-  border-color: #f39c12 !important;
-  transform: scale(1.02);
-}
-
-.card-foto-galeria img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-.legenda-foto-galeria {
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  background: rgba(0, 0, 0, 0.8) !important;
-  color: #fff !important;
-  font-size: 0.78rem !important;
-  padding: 5px 6px !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-
-.btn-fechar-modal {
-  background: #c0392b;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  min-width: 150px;
-  padding: 10px 24px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-@media (max-width: 980px) {
-  .grid-principal {
-    grid-template-columns: 1fr !important;
-    gap: 20px;
+function getSupabase() {
+  if (window._supabaseClient) return window._supabaseClient;
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    window._supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    return window._supabaseClient;
   }
-  .topo-container {
-    flex-direction: column;
-    gap: 15px;
-  }
-  .espaco-topo-dir {
-    display: none;
-  }
-  .bloco-servicos { order: 1; }
-  .bloco-lateral { order: 2; }
-  .bloco-horario { order: 3; }
+  return null;
 }
 
-@media (max-width: 720px) {
-  .grade-galeria-infinita {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+function obterNomeCliente(registro) {
+  if (!registro) return "";
+  return registro.nome || registro.nome_completo || "";
+}
+
+let clienteLogado = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+  carregarBarbeirosIndex();
+  const salvo = localStorage.getItem("cliente_barba_studio");
+  if (salvo) {
+    try {
+      const dadosSalvos = JSON.parse(salvo);
+      const nomeSalvo = obterNomeCliente(dadosSalvos);
+      if (dadosSalvos && dadosSalvos.id && nomeSalvo) {
+        clienteLogado = { id: dadosSalvos.id, nome: nomeSalvo };
+        abrirAgendamentoCliente();
+      } else {
+        localStorage.removeItem("cliente_barba_studio");
+      }
+    } catch (e) {
+      localStorage.removeItem("cliente_barba_studio");
+    }
+  }
+});
+
+function mostrarTela(idTela) {
+  ["card-boas-vindas", "card-login", "card-cadastro", "card-esqueci", "card-agendamento"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  });
+
+  const tela = document.getElementById(idTela);
+  if (tela) tela.classList.remove("hidden");
+}
+
+async function carregarBarbeirosIndex() {
+  const selectBarbeiro = document.getElementById("barbeiro-select");
+  if (!selectBarbeiro) return;
+
+  const db = getSupabase();
+  if (!db) {
+    setTimeout(carregarBarbeirosIndex, 500);
+    return;
+  }
+
+  try {
+    const { data, error } = await db.from("profissionais").select("*").order("id", { ascending: true });
+    if (error) {
+      selectBarbeiro.innerHTML = '<option value="">Erro ao carregar barbeiros</option>';
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      selectBarbeiro.innerHTML = '<option value="">Nenhum barbeiro cadastrado</option>';
+      return;
+    }
+
+    selectBarbeiro.innerHTML = '<option value="">Selecione um barbeiro</option>';
+    data.forEach((b) => {
+      const option = document.createElement("option");
+      option.value = b.id;
+      option.textContent = b.nome;
+      selectBarbeiro.appendChild(option);
+    });
+  } catch (e) {
+    console.error(e);
+    selectBarbeiro.innerHTML = '<option value="">Erro ao carregar barbeiros</option>';
   }
 }
+
+async function cadastrarCliente(event) {
+  event.preventDefault();
+  const db = getSupabase();
+  if (!db) {
+    alert("Erro de conexão com a base de dados.");
+    return;
+  }
+
+  const nome = document.getElementById("cadastro-nome")?.value.trim() || "";
+  const telefone = document.getElementById("cadastro-telefone")?.value.trim() || "";
+  const email = document.getElementById("cadastro-email")?.value.trim() || "";
+  const senha = document.getElementById("cadastro-senha")?.value.trim() || "";
+
+  try {
+    const { data, error } = await db
+      .from("clientes")
+      .insert([{ nome, telefone, email: email || null, senha, ativo: "sim" }])
+      .select();
+
+    if (error) throw error;
+    if (!data || !data[0]) throw new Error("Resposta vazia ao criar conta.");
+
+    const nomeCriado = obterNomeCliente(data[0]) || nome;
+    alert("Conta criada com sucesso!");
+    clienteLogado = { id: data[0].id, nome: nomeCriado };
+    localStorage.setItem("cliente_barba_studio", JSON.stringify(clienteLogado));
+    abrirAgendamentoCliente();
+  } catch (err) {
+    alert("Erro ao cadastrar: " + (err.message || "Telemóvel já registado ou falha na nuvem."));
+  }
+}
+
+async function fazerLogin(event) {
+  event.preventDefault();
+  const db = getSupabase();
+  if (!db) {
+    alert("Erro de conexão com a base de dados.");
+    return;
+  }
+
+  const telefone = document.getElementById("login-telefone")?.value.trim() || "";
+  const senha = document.getElementById("login-senha")?.value.trim() || "";
+
+  try {
+    const { data, error } = await db
+      .from("clientes")
+      .select("*")
+      .eq("telefone", telefone)
+      .eq("senha", senha)
+      .maybeSingle();
+
+    if (error || !data) {
+      alert("Telemóvel ou senha incorretos.");
+      return;
+    }
+
+    const nomeCliente = obterNomeCliente(data);
+    clienteLogado = { id: data.id, nome: nomeCliente };
+    localStorage.setItem("cliente_barba_studio", JSON.stringify(clienteLogado));
+    abrirAgendamentoCliente();
+  } catch (e) {
+    alert("Telemóvel ou senha incorretos.");
+  }
+}
+
+async function recuperarSenhaSms(event) {
+  event.preventDefault();
+  const db = getSupabase();
+  if (!db) {
+    alert("Erro de conexão com a base de dados.");
+    return;
+  }
+
+  const telefone = document.getElementById("esqueci-telefone")?.value.trim() || "";
+
+  try {
+    const { data, error } = await db
+      .from("clientes")
+      .select("*")
+      .eq("telefone", telefone)
+      .maybeSingle();
+
+    if (error || !data) {
+      alert("Telemóvel não encontrado na base de dados.");
+      return;
+    }
+
+    alert(`[SMS ENVIADO]: A sua senha é: ${data.senha}`);
+    mostrarTela("card-login");
+  } catch (e) {
+    alert("Telemóvel não encontrado.");
+  }
+}
+
+function abrirAgendamentoCliente() {
+  if (!clienteLogado) return;
+  const inputNome = document.getElementById("cliente-nome-input");
+  if (inputNome) inputNome.value = clienteLogado.nome;
+  carregarBarbeirosIndex();
+  mostrarTela("card-agendamento");
+}
+
+function sairCliente() {
+  localStorage.removeItem("cliente_barba_studio");
+  clienteLogado = null;
+  const campoData = document.getElementById("data-agendamento");
+  const campoHora = document.getElementById("hora-agendamento") || document.getElementById("horario");
+  if (campoData) campoData.value = "";
+  if (campoHora) campoHora.value = "";
+  mostrarTela("card-boas-vindas");
+}
+
+async function realizarAgendamento(event) {
+  event.preventDefault();
+  const db = getSupabase();
+  if (!clienteLogado || !db) {
+    mostrarTela("card-login");
+    return;
+  }
+
+  const barbeiroEl = document.getElementById("barbeiro-select");
+  const dataEl = document.getElementById("data-agendamento");
+  const horaEl = document.getElementById("hora-agendamento") || document.getElementById("horario");
+
+  const profissionalId = barbeiroEl ? barbeiroEl.value : "";
+  const dataAgendamento = dataEl ? dataEl.value : "";
+  const horaAgendamento = horaEl ? horaEl.value : "";
+
+  if (!profissionalId || !dataAgendamento || !horaAgendamento) {
+    alert("Por favor, preencha todos os campos.");
+    return;
+  }
+
+  const idNumerico = parseInt(profissionalId, 10);
+  if (Number.isNaN(idNumerico)) {
+    alert("Barbeiro inválido selecionado.");
+    return;
+  }
+
+  try {
+    const { error } = await db.from("agendamentos").insert([
+      {
+        cliente_nome: clienteLogado.nome,
+        cliente_id: clienteLogado.id,
+        profissional_id: idNumerico,
+        data_agendamento: dataAgendamento,
+        hora_agendamento: horaAgendamento,
+        status: "ativo",
+      },
+    ]);
+
+    if (error) throw error;
+
+    alert("Agendamento efetuado com sucesso!");
+    sairCliente();
+  } catch (err) {
+    alert("Erro ao agendar: " + (err.message || "Falha ao salvar agendamento."));
+  }
+}
+
+// --- REDES SOCIAIS ATIVAS PARA TESTE ---
+const REDES_SOCIAIS_ATIVAS = {
+  facebook: "https://www.facebook.com/ImperioVariiedadessyl",
+  instagram: "https://www.instagram.com/variedadesimperio48/",
+  tiktok: "https://tiktok.com"
+};
+
+function obterRedesSociais() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem("barba_redes_sociais") || "{}");
+    return { ...REDES_SOCIAIS_ATIVAS, ...salvo };
+  } catch (e) {
+    return { ...REDES_SOCIAIS_ATIVAS };
+  }
+}
+
+function montarLegendaTrabalho(titulo, url, redes) {
+  const r = redes || obterRedesSociais();
+  return `${titulo || "Novo trabalho"} — Barba Studio\n${url || ""}\nInstagram: ${r.instagram}\nFacebook: ${r.facebook}`.trim();
+}
+
+async function compartilharTrabalhoNaRede(rede, item) {
+  if (!item || !item.imagem_url) return;
+  const redes = obterRedesSociais();
+  const legenda = montarLegendaTrabalho(item.titulo, item.imagem_url, redes);
+
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(legenda).catch(() => {});
+  }
+
+  if (navigator.share) {
+    try {
+      const resp = await fetch(item.imagem_url);
+      const blob = await resp.blob();
+      const isVideo = item.tipo === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.imagem_url);
+      const ext = isVideo ? "mp4" : (blob.type.split("/")[1] || "png");
+      const arquivo = new File([blob], `barba-studio.${ext}`, { type: blob.type || (isVideo ? "video/mp4" : "image/png") });
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        await navigator.share({
+          title: item.titulo || "Barba Studio",
+          text: legenda,
+          files: [arquivo]
+        });
+        return;
+      }
+    } catch (e) {
+      // Fallback para abertura direta da rede abaixo
+    }
+  }
+
+  if (rede === "facebook") {
+    const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(item.imagem_url)}&quote=${encodeURIComponent(legenda)}`;
+    window.open(fbShare, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (rede === "instagram") {
+    window.open(redes.instagram, "_blank", "noopener,noreferrer");
+    return;
+  }
+  window.open(redes.tiktok || REDES_SOCIAIS_ATIVAS.tiktok, "_blank", "noopener,noreferrer");
+}
+
+function atualizarLinksRedesDom() {
+  const redes = obterRedesSociais();
+  document.querySelectorAll('a[href*="facebook.com"]').forEach((a) => { a.href = redes.facebook; });
+  document.querySelectorAll('a[href*="instagram.com"]').forEach((a) => { a.href = redes.instagram; });
+  document.querySelectorAll('a[href*="tiktok.com"]').forEach((a) => { a.href = redes.tiktok; });
+}
+
+document.addEventListener("DOMContentLoaded", atualizarLinksRedesDom);
