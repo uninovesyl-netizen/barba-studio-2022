@@ -585,7 +585,8 @@
         return;
       }
       const url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
-      const { error } = await db.from("galeria_trabalhos").insert([{ titulo: `${tituloBase} (${barb.nome})`, imagem_url: url }]);
+      const { error } = localStorage.setItem("barba_galeria_atualizada", String(Date.now()));
+      await db.from("galeria_trabalhos").insert([{ titulo: `${tituloBase} (${barb.nome})`, imagem_url: url }]);
       if (error) {
         document.getElementById("msg-upload-barb-index").textContent = "Erro ao salvar: " + error.message;
         return;
@@ -601,6 +602,18 @@
       atualizarBoxBarbeiroGaleria();
       await _abrirGaleriaOrig();
     };
+  </script>
+
+
+  <script>
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === "barba_galeria_atualizada") {
+        const modal = document.getElementById("modal-galeria");
+        if (modal && modal.style.display === "flex" && typeof abrirGaleria === "function") {
+          abrirGaleria();
+        }
+      }
+    });
   </script>
 
 </body>
