@@ -11,7 +11,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #0d0d0d url('bg-barbearia.jpg') center/cover fixed no-repeat;
+      background: linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.86)), url('331.png') center/cover fixed no-repeat;
       color: #f5f5f5;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
@@ -19,115 +19,56 @@
     }
     .overlay {
       position: fixed; inset: 0;
-      background: radial-gradient(circle at center, rgba(13, 13, 13, 0.52) 0%, rgba(10, 10, 10, 0.86) 100%);
+      background: radial-gradient(circle at center, rgba(13, 13, 13, 0.45) 0%, rgba(10, 10, 10, 0.82) 100%);
       z-index: 0;
     }
     .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-
-    /* Topo limpo e alinhado */
-    .topo {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 18px; flex-wrap: wrap;
-    }
+    .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
     .topo h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; color: #fff; }
     .topo h1 span { color: #bbb; font-size: 0.82rem; font-weight: 500; margin-left: 8px; }
     .acoes-topo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    /* Botões padronizados */
-    .btn {
-      border: none; border-radius: 6px; padding: 9px 14px;
-      font-weight: 700; cursor: pointer; font-size: 0.88rem;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { border: none; border-radius: 6px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-block { width: 100%; }
     .btn-gold { background: #f39c12; color: #121212; }
     .btn-green { background: #27ae60; color: #fff; }
     .btn-red { background: #c0392b; color: #fff; }
-    .btn-outline {
-      background: rgba(18, 18, 18, 0.92); color: #f39c12; border: 1px solid #f39c12;
-    }
+    .btn-outline { background: rgba(18, 18, 18, 0.92); color: #f39c12; border: 1px solid #f39c12; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-
-    /* Login */
-    .login-box {
-      max-width: 400px; margin: 80px auto; background: rgba(18, 18, 18, 0.96);
-      border: 1px solid #f39c12; border-radius: 12px; padding: 26px; text-align: center;
-    }
-    .login-box input {
-      width: 100%; padding: 11px 12px; margin: 12px 0; border-radius: 6px;
-      border: 1px solid #444; background: #121212; color: #fff; font-size: 0.95rem;
-    }
-
-    /* KPIs alinhados em 4 colunas no desktop */
-    .kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px;
-    }
-    .kpi-card {
-      background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; border-radius: 10px;
-      padding: 16px; text-align: center;
-    }
+    .login-box { max-width: 400px; margin: 80px auto; background: rgba(18, 18, 18, 0.96); border: 1px solid #f39c12; border-radius: 12px; padding: 26px; text-align: center; }
+    .login-box input { width: 100%; padding: 11px 12px; margin: 12px 0; border-radius: 6px; border: 1px solid #444; background: #121212; color: #fff; font-size: 0.95rem; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; border-radius: 10px; padding: 16px; text-align: center; }
     .kpi-label { font-size: 0.72rem; color: #aaa; letter-spacing: 0.8px; text-transform: uppercase; }
     .kpi-val { font-size: 1.85rem; font-weight: 800; color: #f39c12; margin-top: 4px; }
-
-    /* Grid principal em 2 colunas equilibradas */
-    .grid-painel {
-      display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start;
-      margin-bottom: 18px;
-    }
-    .card-box {
-      background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; border-radius: 12px; padding: 18px;
-    }
+    .grid-painel { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; margin-bottom: 18px; }
+    .card-box { background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; border-radius: 12px; padding: 18px; }
     .card-box h2 { margin: 0 0 14px; color: #f39c12; font-size: 1.05rem; text-align: center; }
-
     label { display: block; font-size: 0.82rem; color: #ccc; margin-bottom: 5px; }
-    input, select {
-      width: 100%; padding: 10px 11px; border-radius: 6px; border: 1px solid #3a3a3a;
-      background: #141414; color: #fff; margin-bottom: 10px; font-size: 0.9rem;
-    }
-
+    input, select { width: 100%; padding: 10px 11px; border-radius: 6px; border: 1px solid #3a3a3a; background: #141414; color: #fff; margin-bottom: 10px; font-size: 0.9rem; }
     .stack-acoes { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-
-    /* Tabelas */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 9px 8px; border-bottom: 1px solid #2a2a2a; text-align: left; }
     th { color: #f39c12; font-size: 0.78rem; }
-
-    .toolbar-card {
-      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      margin-bottom: 10px;
-    }
+    .toolbar-card { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .toolbar-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .toolbar-group input { width: auto; min-width: 220px; margin-bottom: 0; }
-
-    /* Seção Nossos Trabalhos alinhada */
-    .galeria-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;
-    }
-    .foto-card {
-      background: #141414; border: 1px solid #333; border-radius: 8px; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
+    .galeria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .foto-card { background: #141414; border: 1px solid #333; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
     .foto-card img { width: 100%; height: 135px; object-fit: cover; display: block; }
     .foto-corpo { padding: 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
     .foto-titulo { font-size: 0.82rem; font-weight: 700; color: #eee; word-break: break-word; }
-
     .msg { color: #f39c12; font-size: 0.84rem; min-height: 18px; text-align: center; margin-top: 6px; }
-
-    @media (max-width: 980px) {
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-      .grid-painel { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .kpis { grid-template-columns: 1fr; }
-    }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; padding: 20px; z-index: 999; }
+    .modal-galeria-box { background: rgba(18, 18, 18, 0.97); border: 1px solid #f39c12; border-radius: 12px; padding: 20px; max-width: 960px; width: 95%; max-height: 88vh; display: flex; flex-direction: column; gap: 12px; }
+    .modal-galeria-scroll { overflow-y: auto; flex: 1 1 auto; padding-right: 4px; }
+    @media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid-painel { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 <div class="overlay"></div>
 <div class="wrap">
-
-  <!-- LOGIN ADMIN -->
   <div id="tela-login-admin" class="login-box">
     <h2 style="margin:0 0 6px;color:#f39c12;">BARBA STUDIO — ADMIN</h2>
     <p style="color:#bbb;font-size:0.88rem;margin:0 0 8px;">Acesso exclusivo do administrador.</p>
@@ -137,51 +78,31 @@
     <div id="admin-login-msg" class="msg"></div>
   </div>
 
-  <!-- PAINEL ADMIN -->
   <div id="painel-admin" style="display:none;">
     <div class="topo">
       <h1>BARBA STUDIO <span>— PAINEL ADMINISTRATIVO</span></h1>
       <div class="acoes-topo">
-        <a href="#secao-trabalhos" class="btn btn-outline">📸 Nossos Trabalhos</a>
+        <button type="button" class="btn btn-outline" onclick="alternarSecaoTrabalhos()">📸 Nossos Trabalhos</button>
         <button class="btn btn-outline" onclick="carregarTudoAdmin()">Atualizar</button>
         <button class="btn btn-outline" onclick="sairAdmin()">Sair</button>
         <a href="index.html" class="btn btn-outline">← Voltar</a>
       </div>
     </div>
 
-    <!-- KPIs -->
     <div class="kpis">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Geral</div>
-        <div class="kpi-val" id="kpi-total">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Hoje</div>
-        <div class="kpi-val" id="kpi-hoje">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Barbeiros</div>
-        <div class="kpi-val" id="kpi-barbeiros">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Clientes</div>
-        <div class="kpi-val" id="kpi-clientes">0</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-label">Total Geral</div><div class="kpi-val" id="kpi-total">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Hoje</div><div class="kpi-val" id="kpi-hoje">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Barbeiros</div><div class="kpi-val" id="kpi-barbeiros">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Clientes</div><div class="kpi-val" id="kpi-clientes">0</div></div>
     </div>
 
-    <!-- COLUNA ESQUERDA + COLUNA DIREITA -->
     <div class="grid-painel">
-      <!-- Gestão de Barbeiros -->
       <div class="card-box">
         <h2>✂️ GESTÃO DE BARBEIROS</h2>
         <label for="select-barbeiro-admin">Barbeiros cadastrados:</label>
-        <select id="select-barbeiro-admin">
-          <option value="">Carregando...</option>
-        </select>
-
+        <select id="select-barbeiro-admin"><option value="">Carregando...</option></select>
         <input type="text" id="novo-barbeiro-nome" placeholder="Nome do novo barbeiro">
         <input type="text" id="novo-barbeiro-pin" placeholder="PIN inicial (opcional, ex: 1234)">
-
         <div class="stack-acoes">
           <button class="btn btn-green btn-block" onclick="cadastrarBarbeiro()">+ Cadastrar Novo Barbeiro</button>
           <button class="btn btn-red btn-block" onclick="excluirBarbeiroSelecionado()">Excluir Barbeiro Selecionado</button>
@@ -189,7 +110,6 @@
         <div id="msg-barbeiro" class="msg"></div>
       </div>
 
-      <!-- Coluna direita: Agendamentos + Clientes -->
       <div style="display:flex;flex-direction:column;gap:18px;">
         <div class="card-box">
           <div class="toolbar-card">
@@ -198,19 +118,8 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Barbeiro</th>
-                  <th>Cliente</th>
-                  <th>Data</th>
-                  <th>Hora</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-agendamentos">
-                <tr><td colspan="6" style="text-align:center;color:#aaa;">Carregando...</td></tr>
-              </tbody>
+              <thead><tr><th>ID</th><th>Barbeiro</th><th>Cliente</th><th>Data</th><th>Hora</th><th>Ação</th></tr></thead>
+              <tbody id="tbody-agendamentos"><tr><td colspan="6" style="text-align:center;color:#aaa;">Carregando...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -224,50 +133,40 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nome</th>
-                  <th>Telefone</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-clientes">
-                <tr><td colspan="4" style="text-align:center;color:#aaa;">Carregando...</td></tr>
-              </tbody>
+              <thead><tr><th>ID</th><th>Nome</th><th>Telefone</th><th>Ação</th></tr></thead>
+              <tbody id="tbody-clientes"><tr><td colspan="4" style="text-align:center;color:#aaa;">Carregando...</td></tr></tbody>
             </table>
           </div>
           <div id="msg-clientes" class="msg"></div>
         </div>
       </div>
     </div>
+  </div>
+</div>
 
-    <!-- NOSSOS TRABALHOS (VISUALIZAÇÃO E MODERAÇÃO DO ADMIN) -->
-    <div id="secao-trabalhos" class="card-box">
-      <div class="toolbar-card">
-        <h2 style="margin:0;">📸 NOSSOS TRABALHOS</h2>
-        <small style="color:#bbb;">Adicione fotos ou vídeos (arquivo).</small>
-      </div>
-      <div class="toolbar-group" style="margin-bottom:14px;">
-        <input type="text" id="admin-midia-titulo" placeholder="Título (ex: Degradê, Vídeo Fade)">
-        <input type="file" id="admin-midia-arquivo" accept="image/*,video/*" style="width:auto;max-width:240px;margin-bottom:0;color:#ccc;">
-        <button class="btn btn-green" onclick="adicionarMidiaAdmin()">+ Adicionar Foto/Vídeo</button>
-      </div>
-      <div id="galeria-admin" class="galeria-grid">
-        <p style="color:#aaa;">Carregando trabalhos...</p>
-      </div>
-      <div id="msg-galeria" class="msg"></div>
+<div id="modal-trabalhos-admin" class="modal-overlay" onclick="fecharModalTrabalhos()">
+  <div class="modal-galeria-box" onclick="event.stopPropagation()">
+    <div class="toolbar-card" style="margin-bottom:0;">
+      <h2 style="margin:0;color:#f39c12;font-size:1.15rem;">📸 NOSSOS TRABALHOS</h2>
+      <button type="button" class="btn btn-red btn-sm" onclick="fecharModalTrabalhos()">Fechar</button>
+    </div>
+    <small style="color:#bbb;">Adicione fotos ou vídeos (arquivo).</small>
+    <div class="toolbar-group">
+      <input type="text" id="admin-midia-titulo" placeholder="Título (ex: Degradê, Vídeo Fade)">
+      <input type="file" id="admin-midia-arquivo" accept="image/*,video/*" style="width:auto;max-width:240px;margin-bottom:0;color:#ccc;">
+      <button class="btn btn-green" onclick="adicionarMidiaAdmin()">+ Adicionar Foto/Vídeo</button>
+    </div>
+    <div id="msg-galeria" class="msg" style="margin-top:0;"></div>
+    <div class="modal-galeria-scroll">
+      <div id="galeria-admin" class="galeria-grid"><p style="color:#aaa;">Carregando trabalhos...</p></div>
     </div>
   </div>
-
 </div>
 
 <script src="script.js"></script>
 <script>
   const ADMIN_SENHA = "1234";
-  let barbeirosCache = [];
-  let clientesCache = [];
-  let agendamentosCache = [];
+  let barbeirosCache = [], clientesCache = [], agendamentosCache = [], trabalhosAberto = false;
 
   function entrarAdmin() {
     const senha = (document.getElementById("admin-senha-input").value || "").trim();
@@ -281,20 +180,74 @@
 
   function sairAdmin() {
     sessionStorage.removeItem("barba_admin_auth");
-    location.reload();
+    sessionStorage.removeItem("barba_barbeiro_auth");
+    window.location.href = "index.html";
+  }
+
+  function obterBarbeiroAdmin() {
+    try {
+      const raw = sessionStorage.getItem("barba_barbeiro_auth");
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return obj && obj.id ? obj : null;
+    } catch (e) { return null; }
+  }
+
+  function ehModoBarbeiro() {
+    const params = new URLSearchParams(window.location.search);
+    const barb = obterBarbeiroAdmin();
+    return Boolean(barb) && (params.get("modo") === "barbeiro" || sessionStorage.getItem("barba_admin_auth") !== "1");
+  }
+
+  function aplicarRestricoesBarbeiro() {
+    const barb = obterBarbeiroAdmin();
+    if (!ehModoBarbeiro() || !barb) return;
+    const topoTitulo = document.querySelector(".topo h1");
+    const kpis = document.querySelector(".kpis");
+    const gridPainel = document.querySelector(".grid-painel");
+    const cardBarbeiros = document.querySelector(".grid-painel > .card-box");
+    const colunaDireita = document.querySelector(".grid-painel > div");
+    const cardClientes = colunaDireita ? colunaDireita.children[1] : null;
+    const btnAtualizar = document.querySelector('.acoes-topo button[onclick="carregarTudoAdmin()"]');
+    const btnPdf = document.querySelector('button[onclick="baixarRelatorioPDF()"]');
+
+    if (topoTitulo) topoTitulo.innerHTML = `BARBA STUDIO <span>— AGENDA DO BARBEIRO (${barb.nome})</span>`;
+    if (kpis) kpis.style.display = "none";
+    if (cardBarbeiros) cardBarbeiros.style.display = "none";
+    if (cardClientes) cardClientes.style.display = "none";
+    if (btnAtualizar) btnAtualizar.style.display = "none";
+    if (btnPdf) btnPdf.style.display = "none";
+    if (gridPainel) gridPainel.style.gridTemplateColumns = "1fr";
   }
 
   function mostrarPainel() {
     document.getElementById("tela-login-admin").style.display = "none";
     document.getElementById("painel-admin").style.display = "block";
+    aplicarRestricoesBarbeiro();
     carregarTudoAdmin();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (sessionStorage.getItem("barba_admin_auth") === "1") {
-      mostrarPainel();
-    }
+    if (sessionStorage.getItem("barba_admin_auth") === "1" || obterBarbeiroAdmin()) mostrarPainel();
   });
+
+  function alternarSecaoTrabalhos() {
+    trabalhosAberto = true;
+    document.getElementById("modal-trabalhos-admin").style.display = "flex";
+    carregarGaleriaAdmin();
+  }
+
+  function fecharModalTrabalhos() {
+    document.getElementById("modal-trabalhos-admin").style.display = "none";
+    trabalhosAberto = false;
+  }
+
+  async function carregarGaleriaAdmin() {
+    const db = getSupabase();
+    if (!db) return;
+    const resGal = await db.from("galeria_trabalhos").select("*").order("id", { ascending: false });
+    if (trabalhosAberto) renderizarGaleriaAdmin(resGal.data || [], resGal.error);
+  }
 
   async function carregarTudoAdmin() {
     const db = getSupabase();
@@ -304,29 +257,25 @@
       db.from("profissionais").select("*").order("id", { ascending: true }),
       db.from("clientes").select("*").order("id", { ascending: false }),
       db.from("agendamentos").select("*").order("id", { ascending: false }),
-      db.from("galeria_trabalhos").select("*").order("id", { ascending: false })
+      trabalhosAberto ? db.from("galeria_trabalhos").select("*").order("id", { ascending: false }) : Promise.resolve({ data: [], error: null })
     ]);
 
     barbeirosCache = resBarb.data || [];
     clientesCache = resCli.data || [];
-    agendamentosCache = resAg.data || [];
+    const todosAg = resAg.data || [];
+    const barbLogado = obterBarbeiroAdmin();
+    agendamentosCache = (ehModoBarbeiro() && barbLogado)
+      ? todosAg.filter(a => String(a.profissional_id) === String(barbLogado.id))
+      : todosAg;
 
     const sel = document.getElementById("select-barbeiro-admin");
-    if (resBarb.error) {
-      sel.innerHTML = '<option value="">Erro ao carregar</option>';
-    } else if (!barbeirosCache.length) {
-      sel.innerHTML = '<option value="">Nenhum barbeiro cadastrado</option>';
-    } else {
-      sel.innerHTML = '<option value="">Selecione um barbeiro</option>' + barbeirosCache.map(b =>
-        `<option value="${b.id}">${b.nome}</option>`
-      ).join("");
-    }
+    sel.innerHTML = barbeirosCache.length
+      ? '<option value="">Selecione um barbeiro</option>' + barbeirosCache.map(b => `<option value="${b.id}">${b.nome}</option>`).join("")
+      : '<option value="">Nenhum barbeiro cadastrado</option>';
 
     const hojeStr = new Date().toISOString().slice(0, 10);
-    const hojeCount = agendamentosCache.filter(a => String(a.data_agendamento || "").startsWith(hojeStr)).length;
-
     document.getElementById("kpi-total").textContent = agendamentosCache.length;
-    document.getElementById("kpi-hoje").textContent = hojeCount;
+    document.getElementById("kpi-hoje").textContent = agendamentosCache.filter(a => String(a.data_agendamento || "").startsWith(hojeStr)).length;
     document.getElementById("kpi-barbeiros").textContent = barbeirosCache.length;
     document.getElementById("kpi-clientes").textContent = clientesCache.length;
 
@@ -337,17 +286,9 @@
 
   function renderizarAgendamentos(erro) {
     const tbody = document.getElementById("tbody-agendamentos");
-    if (erro) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#c0392b;">Erro ao carregar agendamentos.</td></tr>';
-      return;
-    }
-    if (!agendamentosCache.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#aaa;">Nenhum agendamento encontrado.</td></tr>';
-      return;
-    }
-    const mapaBarb = {};
-    barbeirosCache.forEach(b => { mapaBarb[b.id] = b.nome; });
-
+    if (erro) return (tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#c0392b;">Erro ao carregar agendamentos.</td></tr>');
+    if (!agendamentosCache.length) return (tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#aaa;">Nenhum agendamento encontrado.</td></tr>');
+    const mapaBarb = Object.fromEntries(barbeirosCache.map(b => [b.id, b.nome]));
     tbody.innerHTML = agendamentosCache.map(a => `
       <tr>
         <td>${a.id}</td>
@@ -362,22 +303,10 @@
 
   function renderizarClientes(erro) {
     const tbody = document.getElementById("tbody-clientes");
-    if (erro) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#c0392b;">Erro ao carregar clientes.</td></tr>';
-      return;
-    }
+    if (erro) return (tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#c0392b;">Erro ao carregar clientes.</td></tr>');
     const termo = (document.getElementById("filtro-cliente")?.value || "").toLowerCase().trim();
-    const lista = clientesCache.filter(c => {
-      const nome = (c.nome || c.nome_completo || "").toLowerCase();
-      const tel = (c.telefone || "").toLowerCase();
-      return !termo || nome.includes(termo) || tel.includes(termo);
-    });
-
-    if (!lista.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;">Nenhum cliente encontrado.</td></tr>';
-      return;
-    }
-
+    const lista = clientesCache.filter(c => (c.nome || c.nome_completo || "").toLowerCase().includes(termo) || (c.telefone || "").toLowerCase().includes(termo));
+    if (!lista.length) return (tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;">Nenhum cliente encontrado.</td></tr>');
     tbody.innerHTML = lista.map(c => `
       <tr>
         <td>${c.id}</td>
@@ -390,14 +319,8 @@
 
   function renderizarGaleriaAdmin(fotos, erro) {
     const box = document.getElementById("galeria-admin");
-    if (erro) {
-      box.innerHTML = '<p style="color:#c0392b;">Erro ao carregar trabalhos.</p>';
-      return;
-    }
-    if (!fotos.length) {
-      box.innerHTML = '<p style="color:#aaa;">Nenhuma imagem enviada ainda.</p>';
-      return;
-    }
+    if (erro) return (box.innerHTML = '<p style="color:#c0392b;">Erro ao carregar trabalhos.</p>');
+    if (!fotos.length) return (box.innerHTML = '<p style="color:#aaa;">Nenhuma imagem enviada ainda.</p>');
     box.innerHTML = fotos.map(f => `
       <div class="foto-card">
         ${/\.(mp4|webm|mov)(\?|$)/i.test(f.imagem_url || "")
@@ -416,15 +339,9 @@
     const nome = (document.getElementById("novo-barbeiro-nome").value || "").trim();
     const pin = (document.getElementById("novo-barbeiro-pin").value || "").trim();
     if (!nome) return alert("Digite o nome do novo barbeiro.");
-
-    const payload = { nome };
-    if (pin) payload.pin = pin;
-
+    const payload = pin ? { nome, pin } : { nome };
     const { error } = await db.from("profissionais").insert([payload]);
-    if (error) {
-      document.getElementById("msg-barbeiro").textContent = "Erro: " + error.message;
-      return;
-    }
+    if (error) return (document.getElementById("msg-barbeiro").textContent = "Erro: " + error.message);
     document.getElementById("novo-barbeiro-nome").value = "";
     document.getElementById("novo-barbeiro-pin").value = "";
     document.getElementById("msg-barbeiro").textContent = "Barbeiro cadastrado!";
@@ -433,86 +350,54 @@
 
   async function excluirBarbeiroSelecionado() {
     const id = document.getElementById("select-barbeiro-admin").value;
-    if (!id) return alert("Selecione um barbeiro para excluir.");
-    if (!confirm("Excluir o barbeiro selecionado?")) return;
-    const db = getSupabase();
-    const { error } = await db.from("profissionais").delete().eq("id", id);
+    if (!id || !confirm("Excluir o barbeiro selecionado?")) return;
+    const { error } = await getSupabase().from("profissionais").delete().eq("id", id);
     if (error) return alert("Erro ao excluir: " + error.message);
-    document.getElementById("msg-barbeiro").textContent = "Barbeiro excluído.";
     carregarTudoAdmin();
   }
 
   async function excluirCliente(id) {
     if (!confirm("Excluir este cliente?")) return;
-    const db = getSupabase();
-    const { error } = await db.from("clientes").delete().eq("id", id);
-    if (error) {
-      document.getElementById("msg-clientes").textContent = "Erro ao excluir cliente: " + error.message;
-      return;
-    }
-    document.getElementById("msg-clientes").textContent = "Cliente excluído.";
-    carregarTudoAdmin();
+    const { error } = await getSupabase().from("clientes").delete().eq("id", id);
+    if (!error) carregarTudoAdmin();
   }
 
   async function excluirAgendamento(id) {
     if (!confirm("Excluir este agendamento?")) return;
-    const db = getSupabase();
-    const { error } = await db.from("agendamentos").delete().eq("id", id);
-    if (error) return alert("Erro: " + error.message);
-    carregarTudoAdmin();
+    const { error } = await getSupabase().from("agendamentos").delete().eq("id", id);
+    if (!error) carregarTudoAdmin();
   }
-
 
   async function adicionarMidiaAdmin() {
     const db = getSupabase();
     const msgEl = document.getElementById("msg-galeria");
-    if (!db) {
-      if (msgEl) msgEl.textContent = "Erro de conexão com o Supabase.";
-      return;
-    }
     const titulo = (document.getElementById("admin-midia-titulo")?.value || "").trim() || "Trabalho";
     const arquivo = document.getElementById("admin-midia-arquivo")?.files?.[0];
-    if (!arquivo) {
-      alert("Escolha uma foto ou vídeo.");
-      return;
-    }
-    if (msgEl) msgEl.textContent = "Enviando...";
-
+    if (!arquivo) return alert("Escolha uma foto ou vídeo.");
+    msgEl.textContent = "Enviando...";
     const nomeArq = `trabalhos/${Date.now()}-${arquivo.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
     const up = await db.storage.from("galeria").upload(nomeArq, arquivo, { upsert: true });
-    if (up.error) {
-      if (msgEl) msgEl.textContent = "Erro no upload: " + up.error.message;
-      return;
-    }
+    if (up.error) return (msgEl.textContent = "Erro no upload: " + up.error.message);
     const url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
     const { error } = await db.from("galeria_trabalhos").insert([{ titulo, imagem_url: url }]);
-    if (error) {
-      if (msgEl) msgEl.textContent = "Erro ao salvar na galeria: " + error.message;
-      return;
-    }
+    if (error) return (msgEl.textContent = "Erro ao salvar: " + error.message);
     localStorage.setItem("barba_galeria_atualizada", String(Date.now()));
     document.getElementById("admin-midia-titulo").value = "";
     document.getElementById("admin-midia-arquivo").value = "";
-    if (msgEl) msgEl.textContent = "Foto/vídeo adicionado com sucesso!";
+    msgEl.textContent = "Foto/vídeo adicionado com sucesso!";
+    carregarGaleriaAdmin();
     carregarTudoAdmin();
   }
 
   async function excluirFotoAdmin(id) {
     if (!confirm("Excluir esta imagem de Nossos Trabalhos?")) return;
-    const db = getSupabase();
-    const { error } = await db.from("galeria_trabalhos").delete().eq("id", id);
-    if (error) {
-      document.getElementById("msg-galeria").textContent = "Erro: " + error.message;
-      return;
-    }
-    document.getElementById("msg-galeria").textContent = "Imagem excluída.";
-    carregarTudoAdmin();
+    const { error } = await getSupabase().from("galeria_trabalhos").delete().eq("id", id);
+    if (!error) carregarTudoAdmin();
   }
 
   function baixarRelatorioPDF() {
     if (window.jspdf && window.jspdf.jsPDF) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
+      const doc = new window.jspdf.jsPDF();
       doc.setFontSize(15);
       doc.text("Barba Studio - Relatorio de Agendamentos", 14, 18);
       doc.setFontSize(10);
