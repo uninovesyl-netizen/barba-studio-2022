@@ -45,24 +45,16 @@
       width: 100%;
     }
 
-    /* Ícone do calendário dourado */
-    #data-agendamento {
-      color-scheme: dark;
-    }
-    #data-agendamento::-webkit-calendar-picker-indicator {
-      cursor: pointer;
-      filter: invert(22%) sepia(96%) saturate(5893%) hue-rotate(355deg) brightness(98%) contrast(106%);
-    }
-
+    #data-agendamento,
     #hora-agendamento {
       color-scheme: dark;
     }
+    #data-agendamento::-webkit-calendar-picker-indicator,
     #hora-agendamento::-webkit-calendar-picker-indicator {
       cursor: pointer;
       filter: invert(22%) sepia(96%) saturate(5893%) hue-rotate(355deg) brightness(98%) contrast(106%);
     }
 
-    /* Modais */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -76,15 +68,10 @@
       padding: 20px;
       box-sizing: border-box;
     }
-    #modal-galeria {
-      z-index: 999;
-    }
-    #modal-imagem-ampliada {
-      z-index: 1001;
-      flex-direction: column;
-    }
+    #modal-galeria { z-index: 999; }
+    #modal-imagem-ampliada { z-index: 1001; flex-direction: column; }
+    #modal-login-barbeiro { z-index: 1002; }
 
-    /* Caixa da galeria com rolagem vertical contínua até a última imagem */
     .caixa-galeria-rolagem {
       background: #181818;
       border: 1px solid #f39c12;
@@ -154,28 +141,19 @@
     }
 
     @media (max-width: 950px) {
-      .grid-principal {
-        grid-template-columns: 1fr !important;
-        gap: 20px;
-      }
-      .topo-container {
-        flex-direction: column;
-        gap: 15px;
-      }
+      .grid-principal { grid-template-columns: 1fr !important; gap: 20px; }
+      .topo-container { flex-direction: column; gap: 15px; }
       .bloco-central { order: 1; }
       .bloco-lateral { order: 2; }
       .bloco-horario { order: 3; }
     }
     @media (max-width: 720px) {
-      .grade-galeria-infinita {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      }
+      .grade-galeria-infinita { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOPO: BARBEIRO, ADMIN E CABEÇALHO -->
   <div class="topo-container">
     <div class="botoes-topo-esq">
       <button type="button" onclick="abrirModalLoginBarbeiro()" class="btn-topo" style="background: #27ae60; color: #fff; border:none; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor:pointer;">Barbeiro</button>
@@ -193,10 +171,7 @@
     <div></div>
   </div>
 
-  <!-- CORPO PRINCIPAL -->
   <div class="grid-principal">
-
-    <!-- COLUNA ESQUERDA: REDES SOCIAIS + BOTÃO NOSSOS TRABALHOS -->
     <div class="bloco-lateral" style="display: flex; flex-direction: column; gap: 15px;">
       <div style="background: rgba(18, 18, 18, 0.88); border: 1px solid #2a2a2a; border-radius: 10px; padding: 25px;">
         <h3 style="color: #f39c12; font-size: 1.05rem; margin-top: 0; margin-bottom: 8px; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px; text-align: center;">🔗 Acompanhe-nos</h3>
@@ -211,10 +186,7 @@
       <button type="button" onclick="abrirGaleria()" style="width: 100%; background: rgba(18, 18, 18, 0.92); border: 1px solid #f39c12; color: #f39c12; padding: 14px 20px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: bold;">📸 Nossos Trabalhos</button>
     </div>
 
-    <!-- COLUNA CENTRAL: CARTÕES DO SISTEMA -->
     <div class="bloco-central" style="display: flex; justify-content: center; align-items: center; width: 100%;">
-
-      <!-- CARD 1: BOAS-VINDAS -->
       <div id="card-boas-vindas" class="card" style="width: 100%; max-width: 420px; box-sizing: border-box;">
         <h2>Bem-vindo ao Barba Studio</h2>
         <p>Para realizar um agendamento você precisa criar uma conta e fazer login no nosso sistema.</p>
@@ -223,12 +195,11 @@
         <button class="btn-secondary" onclick="mostrarTela('card-esqueci')">Esqueci Senha</button>
       </div>
 
-      <!-- CARD 2: LOGIN -->
       <div id="card-login" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
         <h2>Entrar na Conta</h2>
         <form onsubmit="fazerLogin(event)">
           <div class="form-group">
-            <label>Telemóvel / Celular</label>
+            <label>Celular</label>
             <input type="text" id="login-telefone" placeholder="11999999999" required>
           </div>
           <div class="form-group">
@@ -240,7 +211,6 @@
         <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
-      <!-- CARD 3: CADASTRO -->
       <div id="card-cadastro" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
         <h2>Criar Nova Conta</h2>
         <form onsubmit="cadastrarCliente(event)">
@@ -249,7 +219,7 @@
             <input type="text" id="cadastro-nome" placeholder="Seu nome" required>
           </div>
           <div class="form-group">
-            <label>Telemóvel / Celular</label>
+            <label>Celular</label>
             <input type="text" id="cadastro-telefone" placeholder="11999999999" required>
           </div>
           <div class="form-group">
@@ -265,12 +235,11 @@
         <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
-      <!-- CARD 4: RECUPERAR SENHA -->
       <div id="card-esqueci" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
         <h2>Recuperar Senha</h2>
         <form onsubmit="recuperarSenhaSms(event)">
           <div class="form-group">
-            <label>Telemóvel / Celular registado</label>
+            <label>Celular cadastrado</label>
             <input type="text" id="esqueci-telefone" placeholder="11999999999" required>
           </div>
           <button type="submit" class="btn-primary" style="background: #f39c12; color: #121212;">Recuperar por SMS</button>
@@ -278,7 +247,6 @@
         <button class="link-voltar" onclick="mostrarTela('card-boas-vindas')">← Voltar</button>
       </div>
 
-      <!-- CARD 5: AGENDAMENTO -->
       <div id="card-agendamento" class="card hidden" style="width: 100%; max-width: 420px; box-sizing: border-box;">
         <h2>Agendar Corte</h2>
         <form onsubmit="realizarAgendamento(event)">
@@ -300,18 +268,10 @@
             <label>Horário</label>
             <select id="hora-agendamento" required style="background:#181818;color:#fff;border:1px solid #e74c3c;border-radius:6px;padding:10px;width:100%;box-sizing:border-box;">
               <option value="">Selecione o horário (09:00 - 21:00)</option>
-              <option value="09:00">09:00</option>
-              <option value="10:00">10:00</option>
-              <option value="11:00">11:00</option>
-              <option value="12:00">12:00</option>
-              <option value="13:00">13:00</option>
-              <option value="14:00">14:00</option>
-              <option value="15:00">15:00</option>
-              <option value="16:00">16:00</option>
-              <option value="17:00">17:00</option>
-              <option value="18:00">18:00</option>
-              <option value="19:00">19:00</option>
-              <option value="20:00">20:00</option>
+              <option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option>
+              <option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option>
+              <option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option>
+              <option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option>
               <option value="21:00">21:00</option>
             </select>
           </div>
@@ -321,7 +281,6 @@
       </div>
     </div>
 
-    <!-- COLUNA DIREITA: HORÁRIO DE ATENDIMENTO -->
     <div class="bloco-horario">
       <div style="background: rgba(18, 18, 18, 0.88); border: 1px solid #2a2a2a; border-radius: 10px; padding: 25px; text-align: center;">
         <h3 style="color: #f39c12; font-size: 1.05rem; margin-top: 0; margin-bottom: 18px; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px;">★ Horário de Atendimento</h3>
@@ -330,51 +289,42 @@
         <p style="color: #999; font-size: 0.85rem; margin: 0; line-height: 1.4;">Venha dar um novo visual ao seu estilo com os melhores profissionais.</p>
       </div>
     </div>
-
   </div>
 
-  <!-- MODAL GALERIA (APENAS IMAGENS SALVAS NO BANCO, ROLAGEM ATÉ A ÚLTIMA) -->
   <div id="modal-galeria" class="modal-overlay" onclick="fecharGaleria()">
     <div class="caixa-galeria-rolagem" onclick="event.stopPropagation()">
       <h3 style="color: #f39c12; margin-top: 0; margin-bottom: 6px; font-size: 1.25rem;">📸 Nossos Trabalhos</h3>
       <p style="color: #bbb; font-size: 0.85rem; margin-top: 0; margin-bottom: 16px;">Role para baixo para ver todas as fotos • Clique para ampliar</p>
-
-      
-      <div id="box-upload-barbeiro" style="display:none;background:#121212;border:1px solid #27ae60;border-radius:8px;padding:12px;margin-bottom:14px;">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;">
-          <span style="color:#27ae60;font-weight:bold;font-size:0.85rem;" id="label-barb-galeria"></span>
-          <input type="text" id="titulo-foto-barb-index" placeholder="Título do corte" style="padding:8px;border-radius:6px;background:#181818;color:#fff;border:1px solid #444;">
-          <input type="file" id="arquivo-foto-barb-index" accept="image/*" style="color:#ccc;font-size:0.82rem;">
-          <button type="button" onclick="enviarFotoBarbeiroIndex()" style="background:#27ae60;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-weight:bold;cursor:pointer;">+ Carregar Imagem</button>
-          <button type="button" onclick="sairBarbeiroIndex()" style="background:#333;color:#fff;border:none;border-radius:6px;padding:8px 12px;cursor:pointer;">Sair</button>
-        </div>
-        <div id="msg-upload-barb-index" style="color:#f39c12;font-size:0.82rem;margin-top:6px;"></div>
-      </div>
-
       <div id="grade-galeria-completa" class="grade-galeria-infinita">
-        <p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>
+        <p style="color: #aaa; grid-column: 1 / -1;">Carregando imagens...</p>
       </div>
-
       <div style="display: flex; justify-content: center; flex-shrink: 0;">
         <button type="button" onclick="fecharGaleria()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; min-width: 150px; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL IMAGEM AMPLIADA -->
   <div id="modal-imagem-ampliada" class="modal-overlay" onclick="fecharImagemAmpliada()">
     <div onclick="event.stopPropagation()" style="background: #181818; border: 1px solid #f39c12; padding: 20px; border-radius: 10px; max-width: 650px; width: 95%; text-align: center; box-sizing: border-box;">
       <h3 id="titulo-imagem-ampliada" style="color: #f39c12; margin-top: 0; margin-bottom: 14px;"></h3>
       <img id="foto-ampliada-src" src="" alt="" style="max-width: 100%; max-height: 60vh; border-radius: 6px; display: block; margin: 0 auto 14px auto;">
-
-            <div id="acoes-compartilhar-item" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
-        <button type="button" onclick="compartilharItemAtual('facebook')" style="background: #1877f2; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-weight: bold;">📘 Facebook</button>
-        <button type="button" onclick="compartilharItemAtual('instagram')" style="background: #c13584; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-weight: bold;">📸 Instagram</button>
-        <button type="button" onclick="compartilharItemAtual('tiktok')" style="background: #111; color: #fff; border: 1px solid #555; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-weight: bold;">🎬 TikTok</button>
-        <button type="button" onclick="compartilharItemAtual('telegram')" style="background: #0088cc; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-weight: bold;">✈️ Telegram</button>
-        <button type="button" onclick="copiarLegendaItemAtual()" style="background: #222; color: #f39c12; border: 1px solid #f39c12; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-weight: bold;">📋 Copiar legenda</button>
-      </div>
       <button type="button" onclick="fecharImagemAmpliada()" style="background: #c0392b; color: #fff; border: none; border-radius: 6px; width: auto; padding: 10px 24px; margin: 0; cursor: pointer; font-weight: bold;">Fechar Foto</button>
+    </div>
+  </div>
+
+  <div id="modal-login-barbeiro" class="modal-overlay" onclick="fecharModalLoginBarbeiro()">
+    <div onclick="event.stopPropagation()" style="background: linear-gradient(rgba(14, 14, 14, 0.82), rgba(14, 14, 14, 0.90)), url('331.png') center/cover no-repeat; border:1px solid #27ae60; padding:24px; border-radius:10px; max-width:400px; width:95%; text-align:center;">
+      <h3 style="color:#27ae60;margin-top:0;">💈 Login do Barbeiro</h3>
+      <p style="color:#bbb;font-size:0.88rem;">Apenas barbeiros cadastrados pelo Admin podem entrar.</p>
+      <select id="sel-barb-index" style="width:100%;padding:10px;margin-bottom:10px;border-radius:6px;background:rgba(18,18,18,0.92);color:#fff;border:1px solid #444;">
+        <option value="">Carregando barbeiros...</option>
+      </select>
+      <input type="password" id="pin-barb-index" placeholder="PIN (se definido pelo Admin)" style="width:100%;padding:10px;margin-bottom:12px;border-radius:6px;background:rgba(18,18,18,0.92);color:#fff;border:1px solid #444;box-sizing:border-box;">
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" onclick="confirmarLoginBarbeiroIndex()" style="background:#27ae60;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer;">Entrar</button>
+        <button type="button" onclick="fecharModalLoginBarbeiro()" style="background:#c0392b;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer;">Cancelar</button>
+      </div>
+      <div id="msg-barb-index" style="color:#f39c12;margin-top:10px;font-size:0.85rem;"></div>
     </div>
   </div>
 
@@ -383,12 +333,10 @@
     function renderizarGaleriaAdmin(fotosAdmin) {
       const container = document.getElementById("grade-galeria-completa");
       if (!container) return;
-
       if (!fotosAdmin || fotosAdmin.length === 0) {
         container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Nenhuma imagem adicionada ainda.</p>';
         return;
       }
-
       container.innerHTML = fotosAdmin.map((item) => {
         const tituloSeguro = (item.titulo || "").replace(/'/g, "\\'");
         return `
@@ -404,30 +352,14 @@
       const modal = document.getElementById("modal-galeria");
       const container = document.getElementById("grade-galeria-completa");
       if (modal) modal.style.display = "flex";
-      if (container) {
-        container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">A carregar imagens...</p>';
-      }
-
+      if (container) container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Carregando imagens...</p>';
       const db = typeof getSupabase === "function" ? getSupabase() : null;
-      if (!db) {
-        if (container) {
-          container.innerHTML = '<p style="color: #aaa; grid-column: 1 / -1;">Erro de ligação.</p>';
-        }
-        return;
-      }
-
-      const { data, error } = await db
-        .from("galeria_trabalhos")
-        .select("*")
-        .order("id", { ascending: false });
-
+      if (!db) return;
+      const { data, error } = await db.from("galeria_trabalhos").select("*").order("id", { ascending: false });
       if (error) {
-        if (container) {
-          container.innerHTML = '<p style="color: #c0392b; grid-column: 1 / -1;">Erro ao carregar imagens.</p>';
-        }
+        if (container) container.innerHTML = '<p style="color: #c0392b; grid-column: 1 / -1;">Erro ao carregar imagens.</p>';
         return;
       }
-
       renderizarGaleriaAdmin(data || []);
     }
 
@@ -436,82 +368,16 @@
       if (modal) modal.style.display = "none";
     }
 
-    
-    let itemGaleriaAtual = null;
-    function compartilharItemAtual(rede) {
-      if (!itemGaleriaAtual) return;
-      if (typeof compartilharTrabalhoNaRede === "function") {
-        compartilharTrabalhoNaRede(rede, itemGaleriaAtual);
-      }
-    }
-    function copiarLegendaItemAtual() {
-      if (!itemGaleriaAtual) return;
-      const texto = typeof montarLegendaTrabalho === "function"
-        ? montarLegendaTrabalho(itemGaleriaAtual.titulo, itemGaleriaAtual.imagem_url)
-        : (itemGaleriaAtual.titulo + " " + itemGaleriaAtual.imagem_url);
-      if (navigator.clipboard) navigator.clipboard.writeText(texto).catch(() => {});
-    }
-    
     function ampliarImagem(src, titulo) {
       const modal = document.getElementById("modal-imagem-ampliada");
-      const img = document.getElementById("foto-ampliada-src");
-      const tituloEl = document.getElementById("titulo-imagem-ampliada");
-      itemGaleriaAtual = { imagem_url: src, titulo: titulo || "" };
-      if (img) img.src = src;
-      if (tituloEl) tituloEl.textContent = titulo;
+      document.getElementById("foto-ampliada-src").src = src;
+      document.getElementById("titulo-imagem-ampliada").textContent = titulo;
       if (modal) modal.style.display = "flex";
     }
 
     function fecharImagemAmpliada() {
       const modal = document.getElementById("modal-imagem-ampliada");
       if (modal) modal.style.display = "none";
-    }
-  </script>
-
-  <script>
-    function atualizarEstadoRedesVisual() {
-      const logado = typeof usuarioEstaLogadoParaRedes === "function" && usuarioEstaLogadoParaRedes();
-      const statusEl = document.getElementById("status-redes-logado");
-      if (statusEl) {
-        statusEl.textContent = "🌐 Redes liberadas • Postagem: Admin e Barbeiro";
-        statusEl.style.color = "#27ae60";
-      }
-      document.querySelectorAll('#acoes-compartilhar-item button[onclick^="compartilharItemAtual"]').forEach((btn) => {
-        btn.style.opacity = "1";
-      });
-    }
-    document.addEventListener("DOMContentLoaded", () => {
-      setTimeout(atualizarEstadoRedesVisual, 200);
-    });
-  </script>
-
-
-  <!-- MODAL LOGIN BARBEIRO (CADASTRO PRÉVIO PELO ADMIN) -->
-  <div id="modal-login-barbeiro" class="modal-overlay" onclick="fecharModalLoginBarbeiro()">
-    <div onclick="event.stopPropagation()" style="background:#181818;border:1px solid #27ae60;padding:24px;border-radius:10px;max-width:400px;width:95%;text-align:center;">
-      <h3 style="color:#27ae60;margin-top:0;">💈 Login do Barbeiro</h3>
-      <p style="color:#bbb;font-size:0.88rem;">Apenas barbeiros cadastrados pelo Admin podem entrar e postar imagens.</p>
-      <select id="sel-barb-index" style="width:100%;padding:10px;margin-bottom:10px;border-radius:6px;background:#121212;color:#fff;border:1px solid #444;">
-        <option value="">Carregando barbeiros...</option>
-      </select>
-      <input type="password" id="pin-barb-index" placeholder="PIN (se definido pelo Admin)" style="width:100%;padding:10px;margin-bottom:12px;border-radius:6px;background:#121212;color:#fff;border:1px solid #444;box-sizing:border-box;">
-      <div style="display:flex;gap:10px;justify-content:center;">
-        <button type="button" onclick="confirmarLoginBarbeiroIndex()" style="background:#27ae60;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer;">Entrar</button>
-        <button type="button" onclick="fecharModalLoginBarbeiro()" style="background:#c0392b;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer;">Cancelar</button>
-      </div>
-      <div id="msg-barb-index" style="color:#f39c12;margin-top:10px;font-size:0.85rem;"></div>
-    </div>
-  </div>
-
-
-  <script>
-    function obterBarbeiroLogadoIndex() {
-      try {
-        const raw = sessionStorage.getItem("barba_barbeiro_auth");
-        if (!raw) return null;
-        const obj = JSON.parse(raw);
-        return obj && obj.id ? obj : null;
-      } catch (e) { return null; }
     }
 
     async function abrirModalLoginBarbeiro() {
@@ -546,74 +412,10 @@
       }
       const barb = { id: opt.value, nome: opt.dataset.nome };
       sessionStorage.setItem("barba_barbeiro_auth", JSON.stringify(barb));
+      sessionStorage.removeItem("barba_admin_auth");
       fecharModalLoginBarbeiro();
-      atualizarEstadoRedesVisual();
-      abrirGaleria();
+      window.location.href = "admin.html?modo=barbeiro";
     }
-
-    function sairBarbeiroIndex() {
-      sessionStorage.removeItem("barba_barbeiro_auth");
-      atualizarBoxBarbeiroGaleria();
-      atualizarEstadoRedesVisual();
-    }
-
-    function atualizarBoxBarbeiroGaleria() {
-      const box = document.getElementById("box-upload-barbeiro");
-      const label = document.getElementById("label-barb-galeria");
-      const barb = obterBarbeiroLogadoIndex();
-      if (!box) return;
-      if (barb) {
-        box.style.display = "block";
-        label.textContent = "💈 " + barb.nome;
-      } else {
-        box.style.display = "none";
-      }
-    }
-
-    async function enviarFotoBarbeiroIndex() {
-      const barb = obterBarbeiroLogadoIndex();
-      if (!barb) return alert("Faça o login de barbeiro cadastrado primeiro.");
-      const db = getSupabase();
-      const tituloBase = (document.getElementById("titulo-foto-barb-index").value || "Trabalho").trim();
-      const arquivo = document.getElementById("arquivo-foto-barb-index").files[0];
-      if (!arquivo) return alert("Escolha uma imagem.");
-
-      const nomeArq = `trabalhos/${Date.now()}-${arquivo.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-      const up = await db.storage.from("galeria").upload(nomeArq, arquivo, { upsert: true });
-      if (up.error) {
-        document.getElementById("msg-upload-barb-index").textContent = "Erro no upload: " + up.error.message;
-        return;
-      }
-      const url = db.storage.from("galeria").getPublicUrl(nomeArq).data.publicUrl;
-      const { error } = await db.from("galeria_trabalhos").insert([{ titulo: `${tituloBase} (${barb.nome})`, imagem_url: url }]);
-      if (error) {
-        document.getElementById("msg-upload-barb-index").textContent = "Erro ao salvar: " + error.message;
-        return;
-      }
-      document.getElementById("titulo-foto-barb-index").value = "";
-      document.getElementById("arquivo-foto-barb-index").value = "";
-      document.getElementById("msg-upload-barb-index").textContent = "Imagem carregada!";
-      abrirGaleria();
-    }
-
-    const _abrirGaleriaOrig = abrirGaleria;
-    abrirGaleria = async function() {
-      atualizarBoxBarbeiroGaleria();
-      await _abrirGaleriaOrig();
-    };
   </script>
-
-
-  <script>
-    window.addEventListener("storage", (ev) => {
-      if (ev.key === "barba_galeria_atualizada") {
-        const modal = document.getElementById("modal-galeria");
-        if (modal && modal.style.display === "flex" && typeof abrirGaleria === "function") {
-          abrirGaleria();
-        }
-      }
-    });
-  </script>
-
 </body>
 </html>
