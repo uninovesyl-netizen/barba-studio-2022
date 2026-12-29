@@ -83,7 +83,7 @@
       <h1>BARBA STUDIO</h1>
       <div class="acoes-topo">
         <button type="button" class="btn btn-outline" onclick="alternarSecaoTrabalhos()">📸 Nossos Trabalhos</button>
-        <button class="btn btn-outline" onclick="carregarTudoAdmin()">Atualizar</button>
+        
         <button class="btn btn-outline" onclick="sairAdmin()">Sair</button>
         <a href="index.html" class="btn btn-outline">← Voltar</a>
       </div>
@@ -208,14 +208,14 @@
     const cardBarbeiros = document.querySelector(".grid-painel > .card-box");
     const colunaDireita = document.querySelector(".grid-painel > div");
     const cardClientes = colunaDireita ? colunaDireita.children[1] : null;
-    const btnAtualizar = document.querySelector('.acoes-topo button[onclick="carregarTudoAdmin()"]');
+    
     const btnPdf = document.querySelector('button[onclick="baixarRelatorioPDF()"]');
 
     if (topoTitulo) topoTitulo.innerHTML = `BARBA STUDIO <span>— AGENDA DO BARBEIRO (${barb.nome})</span>`;
     if (kpis) kpis.style.display = "none";
     if (cardBarbeiros) cardBarbeiros.style.display = "none";
     if (cardClientes) cardClientes.style.display = "none";
-    if (btnAtualizar) btnAtualizar.style.display = "none";
+    
     if (btnPdf) btnPdf.style.display = "none";
     if (gridPainel) gridPainel.style.gridTemplateColumns = "1fr";
   }
