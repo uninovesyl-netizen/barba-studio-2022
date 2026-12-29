@@ -168,7 +168,10 @@
       <span style="font-size: 0.75rem; color: #bbb; letter-spacing: 4px; display: block; margin-top: 4px;">ESTILO • RESPEITO • VOCÊ</span>
     </div>
 
-    <div></div>
+    <div id="relogio-topo" style="text-align: center; background: rgba(18, 18, 18, 0.88); border: 1px solid #f39c12; padding: 10px 18px; border-radius: 10px; min-width: 170px;">
+      <div id="relogio-hora" style="font-size: 1.25rem; font-weight: bold; color: #f39c12; letter-spacing: 1px; font-variant-numeric: tabular-nums;">--:--:--</div>
+      <div id="relogio-data" style="font-size: 0.72rem; color: #bbb; margin-top: 2px;">Carregando...</div>
+    </div>
   </div>
 
   <div class="grid-principal">
@@ -416,6 +419,47 @@
       fecharModalLoginBarbeiro();
       window.location.href = "admin.html?modo=barbeiro";
     }
+
+    (function iniciarRelogioRede() {
+      const elHora = document.getElementById("relogio-hora");
+      const elData = document.getElementById("relogio-data");
+      if (!elHora || !elData) return;
+
+      let offsetMs = 0;
+
+      async function sincronizarHoraRede() {
+        try {
+          const resp = await fetch("https://worldtimeapi.org/api/timezone/America/Sao_Paulo", { cache: "no-store" });
+          if (!resp.ok) return;
+          const dados = await resp.json();
+          if (dados && dados.datetime) {
+            offsetMs = new Date(dados.datetime).getTime() - Date.now();
+          }
+        } catch (e) {}
+      }
+
+      function atualizarTela() {
+        const agora = new Date(Date.now() + offsetMs);
+        elHora.textContent = agora.toLocaleTimeString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        elData.textContent = agora.toLocaleDateString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          weekday: "short",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      atualizarTela();
+      sincronizarHoraRede().then(atualizarTela);
+      setInterval(atualizarTela, 1000);
+      setInterval(sincronizarHoraRede, 15 * 60 * 1000);
+    })();
   </script>
 </body>
 </html>
