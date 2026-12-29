@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       background: linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.86)), url('331.png') center/cover fixed no-repeat;
@@ -83,7 +83,6 @@
       <h1>BARBA STUDIO</h1>
       <div class="acoes-topo">
         <button type="button" class="btn btn-outline" onclick="alternarSecaoTrabalhos()">📸 Nossos Trabalhos</button>
-        
         <button class="btn btn-outline" onclick="sairAdmin()">Sair</button>
         <a href="index.html" class="btn btn-outline">← Voltar</a>
       </div>
@@ -168,6 +167,15 @@
   const ADMIN_SENHA = "1234";
   let barbeirosCache = [], clientesCache = [], agendamentosCache = [], trabalhosAberto = false;
 
+  function escaparHtml(valor) {
+    return String(valor ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function entrarAdmin() {
     const senha = (document.getElementById("admin-senha-input").value || "").trim();
     if (senha !== ADMIN_SENHA) {
@@ -208,14 +216,12 @@
     const cardBarbeiros = document.querySelector(".grid-painel > .card-box");
     const colunaDireita = document.querySelector(".grid-painel > div");
     const cardClientes = colunaDireita ? colunaDireita.children[1] : null;
-    
     const btnPdf = document.querySelector('button[onclick="baixarRelatorioPDF()"]');
 
-    if (topoTitulo) topoTitulo.innerHTML = `BARBA STUDIO <span>— AGENDA DO BARBEIRO (${barb.nome})</span>`;
+    if (topoTitulo) topoTitulo.innerHTML = `BARBA STUDIO <span>— AGENDA DO BARBEIRO (${escaparHtml(barb.nome)})</span>`;
     if (kpis) kpis.style.display = "none";
     if (cardBarbeiros) cardBarbeiros.style.display = "none";
     if (cardClientes) cardClientes.style.display = "none";
-    
     if (btnPdf) btnPdf.style.display = "none";
     if (gridPainel) gridPainel.style.gridTemplateColumns = "1fr";
   }
@@ -229,6 +235,21 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (sessionStorage.getItem("barba_admin_auth") === "1" || obterBarbeiroAdmin()) mostrarPainel();
+
+    document.getElementById("tbody-agendamentos")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-acao='excluir-agendamento']");
+      if (btn) excluirAgendamento(btn.dataset.id);
+    });
+
+    document.getElementById("tbody-clientes")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-acao='excluir-cliente']");
+      if (btn) excluirCliente(btn.dataset.id);
+    });
+
+    document.getElementById("galeria-admin")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-acao='excluir-foto']");
+      if (btn) excluirFotoAdmin(btn.dataset.id);
+    });
   });
 
   function alternarSecaoTrabalhos() {
@@ -270,7 +291,7 @@
 
     const sel = document.getElementById("select-barbeiro-admin");
     sel.innerHTML = barbeirosCache.length
-      ? '<option value="">Selecione um barbeiro</option>' + barbeirosCache.map(b => `<option value="${b.id}">${b.nome}</option>`).join("")
+      ? '<option value="">Selecione um barbeiro</option>' + barbeirosCache.map(b => `<option value="${escaparHtml(b.id)}">${escaparHtml(b.nome)}</option>`).join("")
       : '<option value="">Nenhum barbeiro cadastrado</option>';
 
     const hojeStr = new Date().toISOString().slice(0, 10);
@@ -281,22 +302,22 @@
 
     renderizarAgendamentos(resAg.error);
     renderizarClientes(resCli.error);
-    renderizarGaleriaAdmin(resGal.data || [], resGal.error);
+    if (trabalhosAberto) renderizarGaleriaAdmin(resGal.data || [], resGal.error);
   }
 
   function renderizarAgendamentos(erro) {
     const tbody = document.getElementById("tbody-agendamentos");
     if (erro) return (tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#c0392b;">Erro ao carregar agendamentos.</td></tr>');
     if (!agendamentosCache.length) return (tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#aaa;">Nenhum agendamento encontrado.</td></tr>');
-    const mapaBarb = Object.fromEntries(barbeirosCache.map(b => [b.id, b.nome]));
+    const mapaBarb = Object.fromEntries(barbeirosCache.map(b => [String(b.id), b.nome]));
     tbody.innerHTML = agendamentosCache.map(a => `
       <tr>
-        <td>${a.id}</td>
-        <td>${mapaBarb[a.profissional_id] || ("ID " + (a.profissional_id || "-"))}</td>
-        <td>${a.cliente_nome || "-"}</td>
-        <td>${a.data_agendamento || "-"}</td>
-        <td>${a.hora_agendamento || "-"}</td>
-        <td><button class="btn btn-red btn-sm" onclick="excluirAgendamento(${a.id})">Excluir</button></td>
+        <td>${escaparHtml(a.id)}</td>
+        <td>${escaparHtml(mapaBarb[String(a.profissional_id)] || ("ID " + (a.profissional_id || "-")))}</td>
+        <td>${escaparHtml(a.cliente_nome || "-")}</td>
+        <td>${escaparHtml(a.data_agendamento || "-")}</td>
+        <td>${escaparHtml(a.hora_agendamento || "-")}</td>
+        <td><button type="button" class="btn btn-red btn-sm" data-acao="excluir-agendamento" data-id="${escaparHtml(a.id)}">Excluir</button></td>
       </tr>
     `).join("");
   }
@@ -309,10 +330,10 @@
     if (!lista.length) return (tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;">Nenhum cliente encontrado.</td></tr>');
     tbody.innerHTML = lista.map(c => `
       <tr>
-        <td>${c.id}</td>
-        <td>${c.nome || c.nome_completo || "-"}</td>
-        <td>${c.telefone || "-"}</td>
-        <td><button class="btn btn-red btn-sm" onclick="excluirCliente(${c.id})">Excluir</button></td>
+        <td>${escaparHtml(c.id)}</td>
+        <td>${escaparHtml(c.nome || c.nome_completo || "-")}</td>
+        <td>${escaparHtml(c.telefone || "-")}</td>
+        <td><button type="button" class="btn btn-red btn-sm" data-acao="excluir-cliente" data-id="${escaparHtml(c.id)}">Excluir</button></td>
       </tr>
     `).join("");
   }
@@ -321,17 +342,21 @@
     const box = document.getElementById("galeria-admin");
     if (erro) return (box.innerHTML = '<p style="color:#c0392b;">Erro ao carregar trabalhos.</p>');
     if (!fotos.length) return (box.innerHTML = '<p style="color:#aaa;">Nenhuma imagem enviada ainda.</p>');
-    box.innerHTML = fotos.map(f => `
-      <div class="foto-card">
-        ${/\.(mp4|webm|mov)(\?|$)/i.test(f.imagem_url || "")
-          ? `<video src="${f.imagem_url}" controls preload="metadata" style="width:100%;height:135px;object-fit:cover;display:block;background:#000;"></video>`
-          : `<img src="${f.imagem_url}" alt="${f.titulo || "Trabalho"}">`}
-        <div class="foto-corpo">
-          <div class="foto-titulo">${f.titulo || "Sem título"}</div>
-          <button class="btn btn-red btn-sm btn-block" onclick="excluirFotoAdmin(${f.id})">Excluir</button>
+    box.innerHTML = fotos.map(f => {
+      const urlSegura = escaparHtml(f.imagem_url || "");
+      const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(f.imagem_url || "");
+      return `
+        <div class="foto-card">
+          ${isVideo
+            ? `<video src="${urlSegura}" controls preload="metadata" style="width:100%;height:135px;object-fit:cover;display:block;background:#000;"></video>`
+            : `<img src="${urlSegura}" alt="${escaparHtml(f.titulo || "Trabalho")}">`}
+          <div class="foto-corpo">
+            <div class="foto-titulo">${escaparHtml(f.titulo || "Sem título")}</div>
+            <button type="button" class="btn btn-red btn-sm btn-block" data-acao="excluir-foto" data-id="${escaparHtml(f.id)}">Excluir</button>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   async function cadastrarBarbeiro() {
@@ -357,22 +382,25 @@
 
   async function excluirBarbeiroSelecionado() {
     const id = document.getElementById("select-barbeiro-admin").value;
-    if (!id || !confirm("Excluir o barbeiro selecionado?")) return;
+    if (!id) return alert("Selecione um barbeiro para excluir.");
+    if (!confirm("Excluir o barbeiro selecionado?")) return;
     const { error } = await getSupabase().from("profissionais").delete().eq("id", id);
-    if (error) return alert("Erro ao excluir: " + error.message);
+    if (error) return alert("Erro ao excluir barbeiro: " + error.message);
     carregarTudoAdmin();
   }
 
   async function excluirCliente(id) {
-    if (!confirm("Excluir este cliente?")) return;
+    if (!id || !confirm("Excluir este cliente?")) return;
     const { error } = await getSupabase().from("clientes").delete().eq("id", id);
-    if (!error) carregarTudoAdmin();
+    if (error) return alert("Erro ao excluir cliente: " + error.message);
+    carregarTudoAdmin();
   }
 
   async function excluirAgendamento(id) {
-    if (!confirm("Excluir este agendamento?")) return;
+    if (!id || !confirm("Excluir este agendamento?")) return;
     const { error } = await getSupabase().from("agendamentos").delete().eq("id", id);
-    if (!error) carregarTudoAdmin();
+    if (error) return alert("Erro ao excluir agendamento: " + error.message);
+    carregarTudoAdmin();
   }
 
   async function adicionarMidiaAdmin() {
@@ -397,9 +425,12 @@
   }
 
   async function excluirFotoAdmin(id) {
-    if (!confirm("Excluir esta imagem de Nossos Trabalhos?")) return;
+    if (!id || !confirm("Excluir esta imagem de Nossos Trabalhos?")) return;
     const { error } = await getSupabase().from("galeria_trabalhos").delete().eq("id", id);
-    if (!error) carregarTudoAdmin();
+    if (error) return alert("Erro ao excluir imagem: " + error.message);
+    localStorage.setItem("barba_galeria_atualizada", String(Date.now()));
+    await carregarGaleriaAdmin();
+    await carregarTudoAdmin();
   }
 
   function baixarRelatorioPDF() {
