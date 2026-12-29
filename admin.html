@@ -80,7 +80,7 @@
 
   <div id="painel-admin" style="display:none;">
     <div class="topo">
-      <h1>BARBA STUDIO</h1>
+      <h1>BARBA STUDIO <span>— PAINEL ADMINISTRATIVO</span></h1>
       <div class="acoes-topo">
         <button type="button" class="btn btn-outline" onclick="alternarSecaoTrabalhos()">📸 Nossos Trabalhos</button>
         <button class="btn btn-outline" onclick="carregarTudoAdmin()">Atualizar</button>
@@ -102,7 +102,7 @@
         <label for="select-barbeiro-admin">Barbeiros cadastrados:</label>
         <select id="select-barbeiro-admin"><option value="">Carregando...</option></select>
         <input type="text" id="novo-barbeiro-nome" placeholder="Nome do novo barbeiro">
-        <input type="text" id="novo-barbeiro-pin" placeholder="PIN (No 1 acesso)">
+        <input type="text" id="novo-barbeiro-pin" placeholder="PIN inicial (opcional, ex: 1234)">
         <div class="stack-acoes">
           <button class="btn btn-green btn-block" onclick="cadastrarBarbeiro()">+ Cadastrar Novo Barbeiro</button>
           <button class="btn btn-red btn-block" onclick="excluirBarbeiroSelecionado()">Excluir Barbeiro Selecionado</button>
